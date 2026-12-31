@@ -14,9 +14,9 @@ https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist_b3500000_t
 #EXTINF:-1 tvg-id="KTVArabe.kw" tvg-chno="7" tvg-logo="https://i.imgur.com/jg3VAxO.png" group-title="الكويت",العربي
 https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8
 #EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa" tvg-chno="8" tvg-logo="https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png" group-title="مكة والمدينة والدين",مكة المكرمة (القرآن)
-https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
+https://win.holol.com/live/quran/playlist.m3u8
 #EXTINF:-1 tvg-id="AlSunnahAlNabawiyahTV.sa" tvg-chno="9" tvg-logo="https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png" group-title="مكة والمدينة والدين",المدينة المنورة (السنة)
-https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8
+https://win.holol.com/live/sunnah/playlist.m3u8
 #EXTINF:-1 tvg-id="IqraaArabic.sa" tvg-chno="10" tvg-logo="https://i.imgur.com/HPVsIa4.png" group-title="مكة والمدينة والدين",اقرأ (برامج وفتاوى)
 https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8
 #EXTINF:-1 tvg-id="QatarTVTheHolyQuran.qa" tvg-chno="11" tvg-logo="https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg" group-title="مكة والمدينة والدين",قطر للقرآن
