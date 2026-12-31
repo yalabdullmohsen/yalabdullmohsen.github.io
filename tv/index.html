@@ -11,9 +11,6 @@
 html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro",Tahoma,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 #v,#hit{position:fixed;top:0;left:0;width:100%;height:100%}
 #v{background:#000}
-#yt{display:none}
-#yt.on{display:block}
-#yt.on,#yt iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none}
 #menu{position:fixed;top:0;right:0;width:62vw;height:100%;background:#0b1512;display:none}
 #menu.on{display:block}
 #cats{position:absolute;top:0;right:0;width:36%;height:100%;padding:4vh 0;overflow-y:auto;background:#07100d}
@@ -41,10 +38,10 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 #num{position:fixed;top:5vh;left:4vw;font-size:11vh;font-weight:700;color:#e9bd5b;text-shadow:0 0 1vh #000}
 @media(max-width:700px){#menu{width:100%}.r .n{width:9vw}.r .g{margin-left:3vw}}
 </style></head><body>
-<video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
+<video id="v" autoplay playsinline></video><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?5"></script><script src="hls.min.js"></script>
+<script src="channels.js?6"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -64,41 +61,32 @@ else if(s.indexOf('#EXTVLCOPT')===0)skip=true;
 else if(s.indexOf('https://')===0&&!skip&&byId[id]&&byId[id].u.indexOf(s)<0)byId[id].u.push(s)}};x.send()}catch(e){}}
 
 function info(t,keep){if(!cur)return;$('bn').textContent=cur.no;$('bt').textContent=cur.n;$('bp').textContent=t;bar.className='on';clearTimeout(barT);if(!keep)barT=setTimeout(function(){bar.className=''},4500)}
-function stop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}v.onplaying=v.onerror=null;$('yt').className='';$('yt').innerHTML='';yp=null;v.removeAttribute('src');try{v.load()}catch(e){}}
+function stop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}v.onplaying=v.onerror=null;v.removeAttribute('src');try{v.load()}catch(e){}}
 function play(c){cur=c;set('last',c.i);var my=++token,u=c.u.slice(),g=good[c.i],A=[],k;
 if(g&&u.indexOf(g)>0){u.splice(u.indexOf(g),1);u.unshift(g)}
 var nat=!!v.canPlayType('application/vnd.apple.mpegurl'),mse=window.Hls&&Hls.isSupported();
-for(k=0;k<u.length;k++){if(u[k].indexOf('yt:')===0){A.push([u[k],2]);continue}if(mse)A.push([u[k],1]);if(nat&&(tv||!mse))A.push([u[k],0])}
+for(k=0;k<u.length;k++){if(mse)A.push([u[k],1]);if(nat&&(tv||!mse))A.push([u[k],0])}
 info('جارٍ التشغيل',true);var n=-1;
 function next(){if(my!==token)return;stop();n++;
-if(n>=A.length){bad[c.i]=1;info(off(c),true);draw();return}
+if(n>=A.length){bad[c.i]=1;info(OFF,true);draw();return}
 var url=A[n][0],done=false;function fail(){if(done||my!==token)return;done=true;next()}
 timer=setTimeout(fail,13000);
 v.onplaying=function(){if(my!==token)return;clearTimeout(timer);if(bad[c.i]){delete bad[c.i]}good[c.i]=url;set('good',good);info(needTap?'اضغط OK لتشغيل الصوت':'OK للقائمة، والسهمان لتغيير القناة',needTap)};
-if(A[n][1]===2)youtube(url.slice(3),fail,function(){v.onplaying()},function(){clearTimeout(timer);timer=setTimeout(fail,75000);info('جارٍ التشغيل، قد يسبقه إعلان من يوتيوب')});
-else if(A[n][1]){hls=new Hls({maxBufferLength:20,abrEwmaDefaultEstimate:3e7});hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal){
+if(A[n][1]){hls=new Hls({maxBufferLength:20,abrEwmaDefaultEstimate:3e7});hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal){
  if(v.currentTime>0&&d.type===Hls.ErrorTypes.MEDIA_ERROR&&!hls._r){hls._r=1;hls.recoverMediaError();return}fail()}});
- hls.on(Hls.Events.MANIFEST_PARSED,function(){if(sharp(hls))go();else fail()});hls.loadSource(url);hls.attachMedia(v)}
+ hls.on(Hls.Events.MANIFEST_PARSED,function(){if(sharp(hls)||c.q<1000)go();else fail()});hls.loadSource(url);hls.attachMedia(v)}
 else{v.onerror=fail;v.src=url;go()}}
 next()}
-// بث القناة الرسمي على يوتيوب بالمشغّل الرسمي
-var yp=null;
-function youtube(id,fail,ok,wait){var box=$('yt'),f=document.createElement('iframe'),mine=token;f.allow='autoplay; encrypted-media';f.tabIndex=-1;
-f.src='https://www.youtube.com/embed/'+(id.indexOf('v=')===0?id.slice(2)+'?':'live_stream?channel='+id+'&')+'autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&vq=hd1080&enablejsapi=1&origin='+encodeURIComponent(location.origin);
-function start(){if(mine!==token)return;box.appendChild(f);box.className='on';window.focus();
-yp=new YT.Player(f,{events:{onReady:function(e){if(mine===token)e.target.playVideo()},onError:function(){if(mine===token)fail()},onStateChange:function(e){if(mine!==token)return;if(e.data===1)ok();else if(e.data===-1)wait()}}})}
-if(window.YT&&YT.Player)return start();window.onYouTubeIframeAPIReady=start;
-if(!$('ytapi')){var s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=function(){s.parentNode.removeChild(s);fail()};document.head.appendChild(s)}}
 function go(){var p=v.play();if(p&&p['catch'])p['catch'](function(e){if(e&&e.name==='NotAllowedError'){needTap=true;v.muted=true;var q=v.play();if(q&&q['catch'])q['catch'](function(){})}})}
 function sound(){if(!needTap)return false;needTap=false;v.muted=false;go();info('OK للقائمة، والسهمان لتغيير القناة');return true}
 // انقطاع البث أثناء المشاهدة: إعادة اتصال تلقائية
-var lt=0,st=0;setInterval(function(){if(!cur||yp||bad[cur.i]||!good[cur.i]||v.readyState===0){st=0;return}if(v.currentTime===lt){st++;if(st>=5){st=0;play(cur)}}else st=0;lt=v.currentTime},4000);
+var lt=0,st=0;setInterval(function(){if(!cur||bad[cur.i]||!good[cur.i]||v.readyState===0){st=0;return}if(v.currentTime===lt){st++;if(st>=5){st=0;play(cur)}}else st=0;lt=v.currentTime},4000);
 window.addEventListener('online',function(){if(cur)play(cur)});
 
 // أعلى دقة أولًا، ولا ينزل عن 1080 ولا يقبل بثًا كله أقل منها
 function sharp(h){var L=h.levels,k,known=false,ok=[];for(k=0;k<L.length;k++){if(L[k].height)known=true;if(L[k].height>=1000)ok.push(L[k].bitrate)}
 if(known&&!ok.length)return false;if(ok.length)h.config.minAutoBitrate=Math.min.apply(null,ok);h.startLevel=L.length-1;return true}
-function off(c){return c.i==='yt.bein'?'لا يوجد بث مفتوح الآن، تفتح وقت المباريات المجانية':'القناة متوقفة الآن أو غير متاحة، جرّب غيرها'}
+var OFF='القناة متوقفة الآن أو غير متاحة، جرّب غيرها';
 function step(d){var k=CH.indexOf(cur)+d;k=(k+CH.length)%CH.length;play(CH[k])}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function setCat(c){cat=c;view=[];for(var k=0;k<CH.length;k++)if(c==='الكل'||CH[k].g===c||(c==='المفضلة'&&fav.indexOf(CH[k].i)>=0))view.push(CH[k]);foc=Math.max(0,view.indexOf(cur));draw()}
@@ -109,7 +97,7 @@ $('list').innerHTML=h||'<div class="r">أضف قناة بالزر الأصفر</
 function see(){var L=$('list'),r=L.children[foc];if(r)L.scrollTop=r.offsetTop-L.clientHeight/2+r.offsetHeight/2}
 function move(d){if(!view.length)return;var L=$('list').children;L[foc].className=L[foc].className.replace(' f','');foc=(foc+d+view.length)%view.length;L[foc].className+=' f';see()}
 function open(){menu.className='on';bar.className='';if(!cat)cat='الكل';setCat(cat)}
-function close(){menu.className='';if(cur&&bad[cur.i])info(off(cur),true)}
+function close(){menu.className='';if(cur&&bad[cur.i])info(OFF,true)}
 function star(c){if(!c)return;var k=fav.indexOf(c.i);if(k>=0)fav.splice(k,1);else fav.push(c.i);set('fav',fav);if(menu.className==='on')setCat(cat);else info(k>=0?'أزيلت من المفضلة':'أضيفت إلى المفضلة ★')}
 function pick(){var c=view[foc];if(!c)return;close();if(c!==cur||bad[c.i])play(c)}
 function digit(d){num=(num+d).slice(-3);$('num').textContent=num;clearTimeout(numT);numT=setTimeout(function(){var c=CH[+num-1];num='';$('num').textContent='';if(c){menu.className='';play(c)}},1600)}
