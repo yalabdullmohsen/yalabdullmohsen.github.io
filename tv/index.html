@@ -41,7 +41,7 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 <video id="v" autoplay playsinline></video><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?7"></script><script src="hls.min.js"></script>
+<script src="channels.js?8"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -49,7 +49,7 @@ var tv=/VIDAA|Hisense|Web0S|Tizen|SMART-TV|SmartTV|BRAVIA|HbbTV/i.test(navigator
 function get(k,d){try{var x=JSON.parse(localStorage.getItem('rx_'+k));return x===null?d:x}catch(e){return d}}
 function set(k,x){try{localStorage.setItem('rx_'+k,JSON.stringify(x))}catch(e){}}
 var CH=SEED,i,byId={};for(i=0;i<CH.length;i++){CH[i].no=i+1;byId[CH[i].i]=CH[i]}
-var fav=get('fav',[]),good=get('good',{}),bad={},cur=null,token=0,hls=null,timer,barT,numT,num='',cat='',view=[],foc=0,needTap=false;
+var fav=get('fav',[]),good={},bad={},cur=null,token=0,hls=null,timer,barT,numT,num='',cat='',view=[],foc=0,needTap=false;
 var CATS=['المفضلة','الكل'];for(i=0;i<CH.length;i++)if(CATS.indexOf(CH[i].g)<0)CATS.push(CH[i].g);
 
 // يجدّد روابط القنوات تلقائيًا من القائمة العامة المفتوحة، والقائمة المدمجة احتياط
@@ -62,8 +62,7 @@ else if(s.indexOf('https://')===0&&!skip&&byId[id]&&byId[id].u.indexOf(s)<0)byId
 
 function info(t,keep){if(!cur)return;$('bn').textContent=cur.no;$('bt').textContent=cur.n;$('bp').textContent=t;bar.className='on';clearTimeout(barT);if(!keep)barT=setTimeout(function(){bar.className=''},4500)}
 function stop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}v.onplaying=v.onerror=null;v.removeAttribute('src');try{v.load()}catch(e){}}
-function play(c){cur=c;set('last',c.i);var my=++token,u=c.u.slice(),g=good[c.i],A=[],k;
-if(g&&u.indexOf(g)>0){u.splice(u.indexOf(g),1);u.unshift(g)}
+function play(c){cur=c;set('last',c.i);var my=++token,u=c.u.slice(),A=[],k;
 var nat=!!v.canPlayType('application/vnd.apple.mpegurl'),mse=window.Hls&&Hls.isSupported();
 for(k=0;k<u.length;k++){if(mse)A.push([u[k],1]);if(nat&&(tv||!mse))A.push([u[k],0])}
 info('جارٍ التشغيل',true);var n=-1;
@@ -71,7 +70,7 @@ function next(){if(my!==token)return;stop();n++;
 if(n>=A.length){bad[c.i]=1;info(OFF,true);draw();return}
 var url=A[n][0],done=false;function fail(){if(done||my!==token)return;done=true;next()}
 timer=setTimeout(fail,13000);
-v.onplaying=function(){if(my!==token)return;clearTimeout(timer);if(bad[c.i]){delete bad[c.i]}good[c.i]=url;set('good',good);info(needTap?'اضغط OK لتشغيل الصوت':'OK للقائمة، والسهمان لتغيير القناة',needTap)};
+v.onplaying=function(){if(my!==token)return;clearTimeout(timer);if(bad[c.i]){delete bad[c.i]}good[c.i]=1;info(needTap?'اضغط OK لتشغيل الصوت':'OK للقائمة، والسهمان لتغيير القناة',needTap)};
 if(A[n][1]){hls=new Hls({maxBufferLength:20,abrEwmaDefaultEstimate:3e7});hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal){
  if(v.currentTime>0&&d.type===Hls.ErrorTypes.MEDIA_ERROR&&!hls._r){hls._r=1;hls.recoverMediaError();return}fail()}});
  hls.on(Hls.Events.MANIFEST_PARSED,function(){if(sharp(hls)||c.q<1000)go();else fail()});hls.loadSource(url);hls.attachMedia(v)}
