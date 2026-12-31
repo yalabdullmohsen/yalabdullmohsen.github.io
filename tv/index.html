@@ -44,17 +44,17 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 <video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?9"></script><script src="hls.min.js"></script>
+<script src="channels.js?10"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
 var tv=/VIDAA|Hisense|Web0S|Tizen|SMART-TV|SmartTV|BRAVIA|HbbTV/i.test(navigator.userAgent);
 function get(k,d){try{var x=JSON.parse(localStorage.getItem('rx_'+k));return x===null?d:x}catch(e){return d}}
 function set(k,x){try{localStorage.setItem('rx_'+k,JSON.stringify(x))}catch(e){}}
-var YT='يوتيوب بحسابي',CH=[],i,byId={};for(i=0;i<SEED.length;i++)if(!SEED[i].y||get('yt',0))CH.push(SEED[i]);
+var MYT='يوتيوب بحسابي',CH=[],i,byId={};for(i=0;i<SEED.length;i++)if(!SEED[i].y||get('yt',0))CH.push(SEED[i]);
 for(i=0;i<CH.length;i++){CH[i].no=i+1;byId[CH[i].i]=CH[i]}
 var fav=get('fav',[]),good={},bad={},cur=null,token=0,hls=null,timer,barT,numT,num='',cat='',view=[],foc=0,needTap=false;
-var CATS=['المفضلة','الكل'];for(i=0;i<CH.length;i++)if(CATS.indexOf(CH[i].g)<0)CATS.push(CH[i].g);if(CATS.indexOf(YT)<0)CATS.push(YT);
+var CATS=['المفضلة','الكل'];for(i=0;i<CH.length;i++)if(CATS.indexOf(CH[i].g)<0)CATS.push(CH[i].g);if(CATS.indexOf(MYT)<0)CATS.push(MYT);
 
 // يجدّد روابط القنوات تلقائيًا من القائمة العامة المفتوحة، والقائمة المدمجة احتياط
 function refresh(){try{var x=new XMLHttpRequest();x.open('GET','https://iptv-org.github.io/iptv/languages/ara.m3u');x.timeout=20000;
@@ -101,7 +101,7 @@ if(known&&!ok.length)return false;if(ok.length)h.config.minAutoBitrate=Math.min.
 var OFF='القناة متوقفة الآن أو غير متاحة، جرّب غيرها';
 function step(d){var k=CH.indexOf(cur)+d;k=(k+CH.length)%CH.length;play(CH[k])}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function setCat(c){cat=c;view=[];for(var k=0;k<CH.length;k++)if(c==='الكل'||CH[k].g===c||(c==='المفضلة'&&fav.indexOf(CH[k].i)>=0))view.push(CH[k]);if(c===YT)view=view.concat(get('yt',0)?[act('تسجيل الدخول مرة ثانية',login),act('إخفاء قنوات يوتيوب',function(){set('yt',0);location.reload()})]:[act('سجّل دخولك في يوتيوب',login)]);foc=Math.max(0,view.indexOf(cur));draw()}
+function setCat(c){cat=c;view=[];for(var k=0;k<CH.length;k++)if(c==='الكل'||CH[k].g===c||(c==='المفضلة'&&fav.indexOf(CH[k].i)>=0))view.push(CH[k]);if(c===MYT)view=view.concat(get('yt',0)?[act('تسجيل الدخول مرة ثانية',login),act('إخفاء قنوات يوتيوب',function(){set('yt',0);location.reload()})]:[act('سجّل دخولك في يوتيوب',login)]);foc=Math.max(0,view.indexOf(cur));draw()}
 function act(n,f){return{i:'_',n:n,no:'',act:f}}
 // الدخول في صفحة قوقل نفسها، والريسيفر لا يرى الحساب ولا كلمة المرور
 function login(){set('yt',1);location.href='https://accounts.google.com/ServiceLogin?service=youtube&continue=https%3A%2F%2Fwww.youtube.com%2F'}
