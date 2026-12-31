@@ -23,13 +23,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f8f6f1,#151b19);--ink:light-dark(#2b3632,#e8e6df);--mute:light-dark(#6b7671,#a9aea9);
---accent:light-dark(#5f8a78,#8fb8a6);--accent-h:light-dark(#527a69,#a3c7b7);--accent-soft:light-dark(#e7efe9,#1f2a26);
---sand:light-dark(#efe7d8,#2a2722);--sand-ink:light-dark(#8a7350,#d4c3a2);
+--bg:light-dark(#f8f6f1,#151b19);--ink:light-dark(#2b3632,#e8e6df);--mute:light-dark(#606c65,#a9aea9);
+--accent:light-dark(#416e5b,#8fb8a6);--accent-h:light-dark(#38614f,#a3c7b7);--accent-soft:light-dark(#e7efe9,#1f2a26);
+--sand:light-dark(#efe7d8,#2a2722);--sand-ink:light-dark(#786140,#d4c3a2);
 --soft:light-dark(#f1f3ee,#1a211e);--card:light-dark(#ffffff,#1c2421);--line:light-dark(#e6e3da,#2c3632);--chip:light-dark(#f5f2ea,#222b28);
 --shadow:0 1px 2px rgba(43,54,50,.04),0 8px 24px rgba(43,54,50,.05);--r:22px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+.skip{position:fixed;top:8px;inset-inline-start:12px;z-index:10;padding:10px 16px;background:var(--card);color:var(--ink);border-radius:8px;transform:translateY(-150%)}
+.skip:focus{transform:none;outline:3px solid var(--accent);outline-offset:3px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Almarai",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 .band{padding:clamp(48px,7vw,88px) max(5vw,18px)}
 .wrap{max-width:1080px;margin:0 auto}
@@ -136,6 +138,7 @@ h3.mini{font-size:20px;font-weight:800;margin-bottom:16px}
 </head>
 <body>
 
+<a class="skip" href="#main">انتقل إلى المحتوى الرئيسي</a>
 <nav class="nav" aria-label="القائمة">
   <div class="wrap">
     <a class="brand" href="#top">يوسف المطيري</a>
@@ -148,6 +151,7 @@ h3.mini{font-size:20px;font-weight:800;margin-bottom:16px}
   </div>
 </nav>
 
+<main id="main" tabindex="-1">
 <header class="band hero" id="top">
   <div class="wrap">
     <span class="badge"><i></i>متاح للتعاون والمشاريع الجديدة</span>
@@ -312,6 +316,8 @@ h3.mini{font-size:20px;font-weight:800;margin-bottom:16px}
     </div>
   </div>
 </section>
+
+</main>
 
 <footer class="band foot" id="contact">
   <div class="wrap">
