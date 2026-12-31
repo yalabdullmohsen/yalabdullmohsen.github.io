@@ -44,7 +44,7 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 <video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?4"></script><script src="hls.min.js"></script>
+<script src="channels.js?5"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -75,7 +75,7 @@ if(n>=A.length){bad[c.i]=1;info(off(c),true);draw();return}
 var url=A[n][0],done=false;function fail(){if(done||my!==token)return;done=true;next()}
 timer=setTimeout(fail,13000);
 v.onplaying=function(){if(my!==token)return;clearTimeout(timer);if(bad[c.i]){delete bad[c.i]}good[c.i]=url;set('good',good);info(needTap?'اضغط OK لتشغيل الصوت':'OK للقائمة، والسهمان لتغيير القناة',needTap)};
-if(A[n][1]===2)youtube(url.slice(3),fail,function(){v.onplaying()});
+if(A[n][1]===2)youtube(url.slice(3),fail,function(){v.onplaying()},function(){clearTimeout(timer);timer=setTimeout(fail,75000);info('جارٍ التشغيل، قد يسبقه إعلان من يوتيوب')});
 else if(A[n][1]){hls=new Hls({maxBufferLength:20,abrEwmaDefaultEstimate:3e7});hls.on(Hls.Events.ERROR,function(e,d){if(d.fatal){
  if(v.currentTime>0&&d.type===Hls.ErrorTypes.MEDIA_ERROR&&!hls._r){hls._r=1;hls.recoverMediaError();return}fail()}});
  hls.on(Hls.Events.MANIFEST_PARSED,function(){if(sharp(hls))go();else fail()});hls.loadSource(url);hls.attachMedia(v)}
@@ -83,10 +83,10 @@ else{v.onerror=fail;v.src=url;go()}}
 next()}
 // بث القناة الرسمي على يوتيوب بالمشغّل الرسمي
 var yp=null;
-function youtube(id,fail,ok){var box=$('yt'),f=document.createElement('iframe'),mine=token;f.allow='autoplay; encrypted-media';f.tabIndex=-1;
-f.src='https://www.youtube.com/embed/live_stream?channel='+id+'&autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&vq=hd1080&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+function youtube(id,fail,ok,wait){var box=$('yt'),f=document.createElement('iframe'),mine=token;f.allow='autoplay; encrypted-media';f.tabIndex=-1;
+f.src='https://www.youtube.com/embed/'+(id.indexOf('v=')===0?id.slice(2)+'?':'live_stream?channel='+id+'&')+'autoplay=1&controls=0&disablekb=1&fs=0&playsinline=1&rel=0&vq=hd1080&enablejsapi=1&origin='+encodeURIComponent(location.origin);
 function start(){if(mine!==token)return;box.appendChild(f);box.className='on';window.focus();
-yp=new YT.Player(f,{events:{onReady:function(e){if(mine===token)e.target.playVideo()},onError:function(){if(mine===token)fail()},onStateChange:function(e){if(mine===token&&e.data===1)ok()}}})}
+yp=new YT.Player(f,{events:{onReady:function(e){if(mine===token)e.target.playVideo()},onError:function(){if(mine===token)fail()},onStateChange:function(e){if(mine!==token)return;if(e.data===1)ok();else if(e.data===-1)wait()}}})}
 if(window.YT&&YT.Player)return start();window.onYouTubeIframeAPIReady=start;
 if(!$('ytapi')){var s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=function(){s.parentNode.removeChild(s);fail()};document.head.appendChild(s)}}
 function go(){var p=v.play();if(p&&p['catch'])p['catch'](function(e){if(e&&e.name==='NotAllowedError'){needTap=true;v.muted=true;var q=v.play();if(q&&q['catch'])q['catch'](function(){})}})}
