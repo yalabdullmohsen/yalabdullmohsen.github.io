@@ -44,7 +44,7 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 <video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?11"></script><script src="hls.min.js"></script>
+<script src="channels.js?12"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -53,6 +53,8 @@ function get(k,d){try{var x=JSON.parse(localStorage.getItem('rx_'+k));return x==
 function set(k,x){try{localStorage.setItem('rx_'+k,JSON.stringify(x))}catch(e){}}
 var MYT='يوتيوب بحسابي',CH=[],i,byId={};for(i=0;i<SEED.length;i++)if(!SEED[i].y||get('yt',0))CH.push(SEED[i]);
 for(i=0;i<CH.length;i++){CH[i].no=i+1;byId[CH[i].i]=CH[i]}
+// مع حساب يوتيوب: مكة من قناتها الرسمية 1080، والبث المباشر احتياط
+if(byId['yt.AlQuranAlKareemTV'])(function(a,b){a.u=b.u.concat(a.u);a.q=b.q})(byId['AlQuranAlKareemTV.sa'],byId['yt.AlQuranAlKareemTV']);
 var fav=get('fav',[]),good={},bad={},cur=null,token=0,hls=null,timer,barT,numT,num='',cat='',view=[],foc=0,needTap=false;
 var CATS=['المفضلة','الكل'];for(i=0;i<CH.length;i++)if(CATS.indexOf(CH[i].g)<0)CATS.push(CH[i].g);if(CATS.indexOf(MYT)<0)CATS.push(MYT);
 
