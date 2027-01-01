@@ -44,7 +44,7 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 <video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?10"></script><script src="hls.min.js"></script>
+<script src="channels.js?11"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -115,6 +115,8 @@ function open(){menu.className='on';bar.className='';if(!cat)cat='الكل';setC
 function close(){menu.className='';if(cur&&bad[cur.i])info(OFF,true)}
 function star(c){if(!c||c.act)return;var k=fav.indexOf(c.i);if(k>=0)fav.splice(k,1);else fav.push(c.i);set('fav',fav);if(menu.className==='on')setCat(cat);else info(k>=0?'أزيلت من المفضلة':'أضيفت إلى المفضلة ★')}
 function pick(){var c=view[foc];if(!c)return;if(c.act)return c.act();close();if(c!==cur||bad[c.i])play(c)}
+// الرجوع مرتين للخروج، حتى لا يخرج بضغطة بالخطأ
+var bk=0;function leave(){if(Date.now()-bk<3000){window.close();return}bk=Date.now();info('اضغط رجوع مرة ثانية للخروج')}
 function digit(d){num=(num+d).slice(-3);$('num').textContent=num;clearTimeout(numT);numT=setTimeout(function(){var c=CH[+num-1];num='';$('num').textContent='';if(c){menu.className='';play(c)}},1600)}
 document.addEventListener('keydown',function(e){var k=e.keyCode,on=menu.className==='on',u=true;
 if(needTap&&!on&&k===13){sound();e.preventDefault();return}
@@ -124,17 +126,13 @@ else if(k===38)on?move(-1):step(1);else if(k===40)on?move(1):step(-1);
 else if(k===33||k===427||e.key==='ChannelUp')on?move(-8):step(1);else if(k===34||k===428||e.key==='ChannelDown')on?move(8):step(-1);
 else if(k===37||k===39){if(!on)open();else{var q=(CATS.indexOf(cat)+(k===37?1:-1)+CATS.length)%CATS.length;setCat(CATS[q])}}
 else if(k===405||e.key==='ColorF2Yellow'||k===70)star(on?view[foc]:cur);
-else if(k===8||k===27||k===461||k===10009){if(on)close();else if(tv)window.close();else u=false}
-else if(canInst&&(k===404||e.key==='ColorF1Green'))install();else u=false;
+else if(k===8||k===27||k===461||k===10009){if(on)close();else if(tv)leave();else u=false}
+else u=false;
 if(u)e.preventDefault()});
 $('hit').onclick=function(){if(!sound())menu.className==='on'?close():open()};
 $('cats').onclick=function(e){var c=e.target.getAttribute('data-c');if(c!==null)setCat(CATS[+c])};
 $('list').onclick=function(e){var t=e.target;while(t&&t!==this&&t.getAttribute('data-k')===null)t=t.parentNode;if(t&&t!==this){foc=+t.getAttribute('data-k');pick()}};
 if('wakeLock' in navigator)document.addEventListener('click',function(){navigator.wakeLock.request('screen')['catch'](function(){})});
-// تثبيت دائم كأيقونة على هايسنس، إن أتاحه نظام التلفزيون
-var canInst=typeof window.Hisense_installApp==='function'&&!get('inst',0);
-function install(){var b=location.href.replace(/[^\/]*$/,''),ic=b+'icon.png';try{window.Hisense_installApp('receiver_debug','ريسيفر',ic,ic,ic,b,'store',function(f){if(!f){set('inst',1);canInst=false}info(f?'لم يقبل التلفزيون التثبيت':'تم التثبيت، تجده بين التطبيقات',true)})}catch(x){info('لم يقبل التلفزيون التثبيت',true)}}
-if(canInst){var tip=document.createElement('div');tip.textContent='الزر الأخضر: تثبيت الريسيفر على التلفزيون';tip.style.cssText='position:fixed;top:4vh;right:4vw;background:#1f7a45;color:#fff;padding:1.6vh 1.6vw;border-radius:1vh;font-size:2.8vh';tip.onclick=install;document.body.appendChild(tip);setTimeout(function(){tip.style.display='none'},15000)}
 refresh();window.RX={CH:CH,play:play};play(byId[get('last','')]||CH[0]);
 })();
 </script></body></html>
