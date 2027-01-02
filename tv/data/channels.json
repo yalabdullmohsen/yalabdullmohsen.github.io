@@ -1,0 +1,1952 @@
+{
+ "groups": [
+  {
+   "id": "kw",
+   "n": "الكويت"
+  },
+  {
+   "id": "quran",
+   "n": "القرآن والسنة"
+  },
+  {
+   "id": "islam",
+   "n": "علم وفتاوى"
+  },
+  {
+   "id": "news",
+   "n": "أخبار عربية"
+  },
+  {
+   "id": "world",
+   "n": "أخبار عالمية"
+  },
+  {
+   "id": "biz",
+   "n": "اقتصاد وأعمال"
+  },
+  {
+   "id": "sport",
+   "n": "رياضة ومباريات"
+  },
+  {
+   "id": "gulf",
+   "n": "السعودية والخليج"
+  },
+  {
+   "id": "war",
+   "n": "الحرب الروسية الأوكرانية"
+  },
+  {
+   "id": "doc",
+   "n": "وثائقي"
+  },
+  {
+   "id": "nature",
+   "n": "طبيعة وحياة برية"
+  },
+  {
+   "id": "science",
+   "n": "علوم وتقنية"
+  },
+  {
+   "id": "home",
+   "n": "بناء وتصميم البيت"
+  },
+  {
+   "id": "travel",
+   "n": "سفر وطبخ"
+  },
+  {
+   "id": "kids",
+   "n": "أطفال"
+  },
+  {
+   "id": "yt",
+   "n": "يوتيوب بحسابي"
+  }
+ ],
+ "countries": {
+  "kw": "الكويت",
+  "qa": "قطر",
+  "sa": "السعودية",
+  "ae": "الإمارات",
+  "om": "عمان",
+  "eg": "مصر",
+  "sy": "سوريا",
+  "iq": "العراق",
+  "ma": "المغرب",
+  "fr": "فرنسا",
+  "de": "ألمانيا",
+  "ru": "روسيا",
+  "tr": "تركيا",
+  "cn": "الصين",
+  "ua": "أوكرانيا",
+  "us": "أمريكا",
+  "ca": "كندا",
+  "uk": "بريطانيا",
+  "jo": "الأردن",
+  "at": "النمسا",
+  "sg": "سنغافورة",
+  "jp": "اليابان",
+  "kr": "كوريا الجنوبية",
+  "za": "جنوب أفريقيا",
+  "nl": "هولندا",
+  "it": "إيطاليا",
+  "in": "الهند"
+ },
+ "channels": [
+  {
+   "no": 1,
+   "id": "KTV1.kw",
+   "n": "الكويت الأولى",
+   "e": "KTV 1",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/kG0d8Ay.png",
+   "src": [
+    {
+     "u": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
+    }
+   ],
+   "a": "تلفزيون الكويت ktv1 الاولى"
+  },
+  {
+   "no": 2,
+   "id": "KTV2.kw",
+   "n": "الكويت الثانية",
+   "e": "KTV 2",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/hB57mNh.png",
+   "src": [
+    {
+     "u": "https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    }
+   ],
+   "a": "ktv2"
+  },
+  {
+   "no": 3,
+   "id": "KTVNews.kw",
+   "n": "أخبار الكويت",
+   "e": "KTV News",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/erZ0Ol1.png",
+   "src": [
+    {
+     "u": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
+    }
+   ],
+   "a": "الاخبار"
+  },
+  {
+   "no": 4,
+   "id": "KTVSport.kw",
+   "n": "الكويت الرياضية",
+   "e": "KTV Sport",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/R1hGX1d.png",
+   "src": [
+    {
+     "u": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "id": "KTVAlQurain.kw",
+   "n": "القرين",
+   "e": "KTV Al Qurain",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/naVEZtj.png",
+   "src": [
+    {
+     "u": "https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist_b4000000_t64MTA4MHA=.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "id": "KTVEthraa.kw",
+   "n": "إثراء",
+   "e": "KTV Ethraa",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/hqEbc49.png",
+   "src": [
+    {
+     "u": "https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "id": "KTVArabe.kw",
+   "n": "العربي",
+   "e": "KTV Arabe",
+   "g": "kw",
+   "c": "kw",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/jg3VAxO.png",
+   "src": [
+    {
+     "u": "https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 8,
+   "id": "AlQuranAlKareemTV.sa",
+   "n": "القرآن الكريم، مكة",
+   "e": "Al Quran Al Kareem TV",
+   "g": "quran",
+   "c": "sa",
+   "l": "ar",
+   "q": 384,
+   "logo": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+   "src": [
+    {
+     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8"
+    }
+   ],
+   "a": "الحرم المكي مكه بث مكة"
+  },
+  {
+   "no": 9,
+   "id": "AlSunnahAlNabawiyahTV.sa",
+   "n": "السنة النبوية، المدينة",
+   "e": "Al Sunnah Al Nabawiyah TV",
+   "g": "quran",
+   "c": "sa",
+   "l": "ar",
+   "q": 720,
+   "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+   "src": [
+    {
+     "u": "https://win.holol.com/live/sunnah/playlist.m3u8"
+    },
+    {
+     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8"
+    }
+   ],
+   "a": "الحرم النبوي المدينه"
+  },
+  {
+   "no": 10,
+   "id": "IqraaArabic.sa",
+   "n": "اقرأ",
+   "e": "Iqraa Arabic",
+   "g": "islam",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/HPVsIa4.png",
+   "src": [
+    {
+     "u": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 11,
+   "id": "QatarTVTheHolyQuran.qa",
+   "n": "قطر للقرآن",
+   "e": "Qatar TV The Holy Quran",
+   "g": "quran",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg",
+   "src": [
+    {
+     "u": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 12,
+   "id": "SharjahRadioQuran.ae",
+   "n": "الشارقة للقرآن",
+   "e": "Sharjah Radio Quran",
+   "g": "quran",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/MxZlOvc.png",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 13,
+   "id": "IqraaQuran.sa",
+   "n": "اقرأ قرآن",
+   "e": "Iqraa Quran",
+   "g": "quran",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/HPVsIa4.png",
+   "src": [
+    {
+     "u": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 14,
+   "id": "AlJazeera.qa",
+   "n": "الجزيرة",
+   "e": "Al Jazeera",
+   "g": "news",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
+   "src": [
+    {
+     "u": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8"
+    },
+    {
+     "u": "https://live-hls-apps-aja-fa.getaj.net/AJA/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-apps-aja-v3-fa.getaj.net/AJA/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-aja-fa.thehlive.com/AJA/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-v3-aja.getaj.net/AJA-V3/index.m3u8"
+    }
+   ],
+   "a": "aljazeera"
+  },
+  {
+   "no": 15,
+   "id": "Alarabiya.ae",
+   "n": "العربية",
+   "e": "Alarabiya",
+   "g": "news",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/NXFkYFj.png",
+   "src": [
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
+    },
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8"
+    }
+   ],
+   "a": "al arabiya"
+  },
+  {
+   "no": 16,
+   "id": "AlHadath.sa",
+   "n": "الحدث",
+   "e": "Al Hadath",
+   "g": "news",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/De4SEWE.png",
+   "src": [
+    {
+     "u": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
+    },
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 17,
+   "id": "AlJazeeraMubasher.qa",
+   "n": "الجزيرة مباشر",
+   "e": "Al Jazeera Mubasher",
+   "g": "news",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/DfJI4t5.png",
+   "src": [
+    {
+     "u": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-apps-ajm-v3-fa.getaj.net/AJM/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-ajm-fa.thehlive.com/AJM/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-ajm.getaj.net/AJM/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 18,
+   "id": "SkyNewsArabia.ae",
+   "n": "سكاي نيوز عربية",
+   "e": "Sky News Arabia",
+   "g": "news",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/SvjU4h6.png",
+   "src": [
+    {
+     "u": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
+    },
+    {
+     "u": "https://stream.skynewsarabia.com/ott/ott.m3u8"
+    },
+    {
+     "u": "https://stream.skynewsarabia.com/hls/sna.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 19,
+   "id": "AsharqNews.sa",
+   "n": "الشرق للأخبار",
+   "e": "Asharq News",
+   "g": "news",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/bqRC3sl.png",
+   "src": [
+    {
+     "u": "https://live-news.asharq.com/asharq.m3u8"
+    },
+    {
+     "u": "https://live-news-v2.asharq.com/asharq.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 20,
+   "id": "AlArabyTV.qa",
+   "n": "التلفزيون العربي",
+   "e": "Al Araby TV",
+   "g": "news",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/YMqWEe4.png",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
+    },
+    {
+     "u": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616"
+    }
+   ],
+   "a": "العربي الجديد"
+  },
+  {
+   "no": 21,
+   "id": "AlArabyTV2.qa",
+   "n": "العربي 2",
+   "e": "Al Araby TV 2",
+   "g": "news",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Gp5mNea.png",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8"
+    },
+    {
+     "u": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5617"
+    },
+    {
+     "u": "https://origin-cae-t482536.cdn.nextologies.com/63d8c759c5db83b4/25c4f89d27a79014ALA2306/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 22,
+   "id": "France24.fr",
+   "n": "فرانس 24",
+   "e": "France 24",
+   "g": "news",
+   "c": "fr",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540",
+   "src": [
+    {
+     "u": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
+    },
+    {
+     "u": "https://live.france24.com/hls/live/2037222/F24_AR_HI_HLS/master_5000.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 23,
+   "id": "DW.de",
+   "n": "دويتشه فيله",
+   "e": "DW",
+   "g": "news",
+   "c": "de",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/MNKkgfa.png",
+   "src": [
+    {
+     "u": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 24,
+   "id": "RTArabic.ru",
+   "n": "آر تي عربي",
+   "e": "RT Arabic",
+   "g": "news",
+   "c": "ru",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/G8vGrn1.png",
+   "src": [
+    {
+     "u": "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8"
+    },
+    {
+     "u": "https://rt-arb.rttv.com/live/rtarab/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 25,
+   "id": "TRTArabi.tr",
+   "n": "تي آر تي عربي",
+   "e": "TRT Arabi",
+   "g": "news",
+   "c": "tr",
+   "l": "ar",
+   "q": 1440,
+   "logo": "https://i.imgur.com/dEfI2M9.png",
+   "src": [
+    {
+     "u": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 26,
+   "id": "CGTNArabic.cn",
+   "n": "الصين العربية",
+   "e": "CGTN Arabic",
+   "g": "news",
+   "c": "cn",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/AkFFrS7.png",
+   "src": [
+    {
+     "u": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 27,
+   "id": "AlGhadTV.eg",
+   "n": "الغد",
+   "e": "Al Ghad TV",
+   "g": "news",
+   "c": "eg",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/ga6NXb9.png",
+   "src": [
+    {
+     "u": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 28,
+   "id": "SyriaTV.sy",
+   "n": "تلفزيون سوريا",
+   "e": "Syria TV",
+   "g": "news",
+   "c": "sy",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/FjuVuXF.jpeg",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
+    },
+    {
+     "u": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=6017"
+    },
+    {
+     "u": "https://svs.itworkscdn.net/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 29,
+   "id": "AlSharqiyaNews.iq",
+   "n": "الشرقية نيوز",
+   "e": "Al Sharqiya News",
+   "g": "news",
+   "c": "iq",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/PeAcXB9.png",
+   "src": [
+    {
+     "u": "https://indexforce.com/newshighres/mystream/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 30,
+   "id": "OmanTVMubashir.om",
+   "n": "عمان مباشر",
+   "e": "Oman TV Mubashir",
+   "g": "news",
+   "c": "om",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/UkQTR5b.png",
+   "src": [
+    {
+     "u": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 31,
+   "id": "Medi1TVArabic.ma",
+   "n": "ميدي 1",
+   "e": "Medi1TV Arabic",
+   "g": "news",
+   "c": "ma",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/3YsZPY6.jpeg",
+   "src": [
+    {
+     "u": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8"
+    },
+    {
+     "u": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist_dvr.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 32,
+   "id": "AlArabiyaBusiness.ae",
+   "n": "العربية بزنس",
+   "e": "Al Arabiya Business",
+   "g": "biz",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/eEV4r6J.jpg",
+   "src": [
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 33,
+   "id": "CNBCArabiya.ae",
+   "n": "سي إن بي سي عربية",
+   "e": "CNBC Arabiya",
+   "g": "biz",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/e/ea/CNBC_Arabia_2025.svg",
+   "src": [
+    {
+     "u": "https://cnbc-live.akamaized.net/cnbc/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 34,
+   "id": "QBC.qa",
+   "n": "قطر الاقتصادية",
+   "e": "QBC",
+   "g": "biz",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://www.qbc.news/_next/static/media/logo.0~2x9wpd284~a.svg",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/qbusinesslive/qbusiness.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 35,
+   "id": "beINSPORTSXTRA.us",
+   "n": "بي إن إكسترا",
+   "e": "beIN SPORTS XTRA",
+   "g": "sport",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
+   "src": [
+    {
+     "u": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
+    },
+    {
+     "u": "https://bein-xtra-bein.amagi.tv/playlist.m3u8"
+    }
+   ],
+   "a": "bein xtra sports"
+  },
+  {
+   "no": 36,
+   "id": "OmanSportsTV.om",
+   "n": "عمان الرياضية",
+   "e": "Oman Sports TV",
+   "g": "sport",
+   "c": "om",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/1omi7p8.png",
+   "src": [
+    {
+     "u": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 37,
+   "id": "ASpor.tr",
+   "n": "أ سبور التركية",
+   "e": "A Spor",
+   "g": "sport",
+   "c": "tr",
+   "l": "tr",
+   "q": 1080,
+   "logo": "https://i.imgur.com/ZhkZzLf.png",
+   "src": [
+    {
+     "u": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 38,
+   "id": "Zvezda.ru",
+   "n": "زفيزدا الروسية",
+   "e": "Zvezda",
+   "g": "war",
+   "c": "ru",
+   "l": "ru",
+   "q": 1080,
+   "logo": "https://i.imgur.com/4PAcpfM.png",
+   "src": [
+    {
+     "u": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 39,
+   "id": "Channel24.ua",
+   "n": "القناة 24 الأوكرانية",
+   "e": "Channel 24",
+   "g": "war",
+   "c": "ua",
+   "l": "uk",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/24_Group_Ukraine_04.png/960px-24_Group_Ukraine_04.png",
+   "src": [
+    {
+     "u": "https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 40,
+   "id": "ThisOldHouse.us",
+   "n": "ترميم البيوت",
+   "e": "This Old House",
+   "g": "home",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/nrVLyE6.png",
+   "src": [
+    {
+     "u": "https://thisoldhouse-2-us.roku.wurl.tv/playlist.m3u8"
+    }
+   ],
+   "a": "بناء"
+  },
+  {
+   "no": 41,
+   "id": "PropertyBrothers",
+   "n": "تجديد المنازل",
+   "e": "Property Brothers",
+   "g": "home",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "",
+   "src": [
+    {
+     "u": "https://linear-684.frequency.stream/mt/vizio/684/hls/master/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 42,
+   "id": "TheDesignNetwork.us",
+   "n": "شبكة التصميم",
+   "e": "The Design Network",
+   "g": "home",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/J5YJ3r3.png",
+   "src": [
+    {
+     "u": "https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8"
+    },
+    {
+     "u": "https://d4483wsd7yl91.cloudfront.net/The_Design_Network.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 43,
+   "id": "Homeful.ca",
+   "n": "ديكور وتصميم",
+   "e": "Homeful",
+   "g": "home",
+   "c": "ca",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://www.homefultv.com/wp-content/uploads/2023/03/Homeful_Logo_MintWhite.png",
+   "src": [
+    {
+     "u": "https://amg00090-blueantllc-homefull-xumo-rn9cd.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 44,
+   "id": "HomeMadeNation.us",
+   "n": "بناء وديكور",
+   "e": "Home.Made.Nation",
+   "g": "home",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/IdGNIoB.png",
+   "src": [
+    {
+     "u": "https://3cfa9d89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGl2ZWx5UGxhY2VfSExT/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 45,
+   "id": "TinyHouseNation.us",
+   "n": "البيوت الصغيرة",
+   "e": "Tiny House Nation",
+   "g": "home",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/ai1P06C.png",
+   "src": [
+    {
+     "u": "https://42bea5f2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVGlueUhvdXNlTmF0aW9uX0hMUw/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 46,
+   "id": "SaudiThaqafiyaTV.sa",
+   "n": "الثقافية السعودية",
+   "e": "Saudi Thaqafiya TV",
+   "g": "gulf",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://shahid.mbc.net/mediaObject/55f69983-5b4b-47c7-9c25-06ed5ad860a4?height=auto&width=512&croppingPoint=&version=1&type=jpeg",
+   "src": [
+    {
+     "u": "https://live-thaqafeyah.asharq.com/asharq.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 47,
+   "id": "QatarTelevision.qa",
+   "n": "تلفزيون قطر",
+   "e": "Qatar Television",
+   "g": "gulf",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/N5RB4sp.png",
+   "src": [
+    {
+     "u": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 48,
+   "id": "QatarTelevision2.qa",
+   "n": "قطر 2",
+   "e": "Qatar Television 2",
+   "g": "gulf",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/iWJxDUm.png",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8"
+    },
+    {
+     "u": "https://qatartv.akamaized.net/hls/live/20000611/qtv2/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 49,
+   "id": "AlRayyanTV.qa",
+   "n": "الريان",
+   "e": "Al Rayyan TV",
+   "g": "gulf",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Ts3RjTV.png",
+   "src": [
+    {
+     "u": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 50,
+   "id": "OmanTV.om",
+   "n": "تلفزيون عمان",
+   "e": "Oman TV",
+   "g": "gulf",
+   "c": "om",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/rBftT9x.png",
+   "src": [
+    {
+     "u": "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 51,
+   "id": "SharjahTV.ae",
+   "n": "الشارقة",
+   "e": "Sharjah TV",
+   "g": "gulf",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Oz2bPOt.png",
+   "src": [
+    {
+     "u": "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 52,
+   "id": "AlWoustaTV.ae",
+   "n": "الوسطى",
+   "e": "Al Wousta TV",
+   "g": "gulf",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/zgMqQPQ.png",
+   "src": [
+    {
+     "u": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 53,
+   "id": "AlJazeeraDocumentary.qa",
+   "n": "الجزيرة الوثائقية",
+   "e": "Al Jazeera Documentary",
+   "g": "doc",
+   "c": "qa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/5dNJlLo.png",
+   "src": [
+    {
+     "u": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-apps-ajd-v3-fa.getaj.net/AJD/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-ajd-fa.thehlive.com/AJD/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 54,
+   "id": "AsharqDocumentary.sa",
+   "n": "الشرق الوثائقية",
+   "e": "Asharq Documentary",
+   "g": "doc",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/v6VsFEt.png",
+   "src": [
+    {
+     "u": "https://live-documentary.asharq.com/asharq.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 55,
+   "id": "AsharqDiscovery.sa",
+   "n": "الشرق ديسكفري",
+   "e": "Asharq Discovery",
+   "g": "doc",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Czxi7yk.png",
+   "src": [
+    {
+     "u": "https://live-discovery.asharq.com/asharq.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 56,
+   "id": "AlArabiyaPrograms.ae",
+   "n": "برامج العربية",
+   "e": "Al Arabiya Programs",
+   "g": "doc",
+   "c": "ae",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Hoc3cfO.png",
+   "src": [
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 57,
+   "id": "OmanTVCultural.om",
+   "n": "عمان الثقافية",
+   "e": "Oman TV Cultural",
+   "g": "doc",
+   "c": "om",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/b38wNPK.png",
+   "src": [
+    {
+     "u": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 58,
+   "id": "CloseUpChina.cn",
+   "n": "عن قرب، الصين",
+   "e": "Close-Up China",
+   "g": "doc",
+   "c": "cn",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Erol9gj.png",
+   "src": [
+    {
+     "u": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 59,
+   "id": "AtfalMawahebTV.sa",
+   "n": "أطفال ومواهب",
+   "e": "Atfal & Mawaheb TV",
+   "g": "kids",
+   "c": "sa",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Y2BqP9m.png",
+   "src": [
+    {
+     "u": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+    },
+    {
+     "u": "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 60,
+   "id": "two.news",
+   "n": "الجزيرة والعربية معًا",
+   "e": "",
+   "g": "news",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "",
+   "multi": [
+    "AlJazeera.qa",
+    "Alarabiya.ae"
+   ]
+  },
+  {
+   "no": 61,
+   "id": "yt.AlQuranAlKareemTV",
+   "n": "القرآن الكريم، مكة",
+   "e": "Makkah Live",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+   "src": [
+    {
+     "u": "v=IsJTAdC3-Jw"
+    },
+    {
+     "u": "UCos52azQNBgW63_9uDJoPDA"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 62,
+   "id": "yt.AlSunnahAlNabawiyahTV",
+   "n": "السنة النبوية، المدينة",
+   "e": "Madinah Live",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+   "src": [
+    {
+     "u": "v=lsOqkXH9reI"
+    },
+    {
+     "u": "UCROKYPep-UuODNwyipe6JMw"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 63,
+   "id": "yt.zad",
+   "n": "زاد العلمية",
+   "e": "Zad TV",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.ytimg.com/vi/Z3psuhe5gsU/hqdefault_live.jpg",
+   "src": [
+    {
+     "u": "v=Z3psuhe5gsU"
+    },
+    {
+     "u": "UCOll3M-P7oKs5cSrQ9ytt6g"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 64,
+   "id": "yt.AlEkhbariya",
+   "n": "الإخبارية السعودية",
+   "e": "Al Ekhbariya",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/WcRlHQm.png",
+   "src": [
+    {
+     "u": "UCV01ajGl6nt09h40iDoHDNg"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 65,
+   "id": "yt.bein",
+   "n": "بي إن سبورت المفتوحة",
+   "e": "beIN SPORTS",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/RLrMBlm.png",
+   "src": [
+    {
+     "u": "UCJUCcJUeh0Cz2xyKwkw5Q1w"
+    }
+   ],
+   "a": "bein sports",
+   "yt": 1
+  },
+  {
+   "no": 66,
+   "id": "yt.uatvar",
+   "n": "أوكرانيا بالعربي",
+   "e": "UATV Arabic",
+   "g": "yt",
+   "c": "",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/FreeDOMUAlogo.svg/960px-FreeDOMUAlogo.svg.png",
+   "src": [
+    {
+     "u": "v=lwLzHadvBgA"
+    },
+    {
+     "u": "UC5QwTIMTts9_ivCHKySeVMg"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 67,
+   "id": "yt.uatven",
+   "n": "أوكرانيا بالإنجليزي",
+   "e": "UATV English",
+   "g": "yt",
+   "c": "",
+   "l": "en",
+   "q": 1080,
+   "logo": "",
+   "src": [
+    {
+     "u": "v=MoJLK8Bs1ew"
+    },
+    {
+     "u": "UCOmfcmDrWs7iJrXx7V5Cnwg"
+    }
+   ],
+   "yt": 1
+  },
+  {
+   "no": 101,
+   "id": "FIFAPlus.uk",
+   "n": "فيفا بلس",
+   "e": "FIFA+",
+   "g": "sport",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/9/9c/FIFA%2B_%282025%29.svg",
+   "src": [
+    {
+     "u": "https://95cedebd.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fRklGQVBsdXNFbmdsaXNoX0hMUw/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 102,
+   "id": "TennisChannel.us",
+   "n": "قناة التنس",
+   "e": "Tennis Channel",
+   "g": "sport",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/tsljAnY.png",
+   "src": [
+    {
+     "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 103,
+   "id": "SportitaliaSolocalcio.it",
+   "n": "سولو كالتشو الإيطالية",
+   "e": "Sportitalia Solocalcio",
+   "g": "sport",
+   "c": "it",
+   "l": "it",
+   "q": 1080,
+   "logo": "https://i.imgur.com/hu56Ya5.png",
+   "src": [
+    {
+     "u": "https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 104,
+   "id": "RedBullTV.at",
+   "n": "ريد بُل",
+   "e": "Red Bull TV",
+   "g": "sport",
+   "c": "at",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.postimg.cc/8c78JM28/image.png",
+   "src": [
+    {
+     "u": "https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8"
+    },
+    {
+     "u": "https://db34cc6127ac459db55cab5f97cd66b9.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-680-WORBAUENFAST-WHALETVPLUS/680/whaletvplus/hls/master/playlist.m3u8"
+    },
+    {
+     "u": "https://d1hlbgn3fph0cz.cloudfront.net/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 111,
+   "id": "AlJazeeraEnglish.qa",
+   "n": "الجزيرة الإنجليزية",
+   "e": "Al Jazeera English",
+   "g": "world",
+   "c": "qa",
+   "l": "en",
+   "q": 1080,
+   "logo": "",
+   "src": [
+    {
+     "u": "https://live-hls-apps-aje-v3-fa.getaj.net/AJE/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8"
+    },
+    {
+     "u": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 112,
+   "id": "AlArabiyaEnglish.sa",
+   "n": "العربية الإنجليزية",
+   "e": "Al Arabiya English",
+   "g": "world",
+   "c": "sa",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://english.alarabiya.net/.resources/aa-fe-templating/webresources/dist/assets/gfx/logo/en-night-logo.svg",
+   "src": [
+    {
+     "u": "https://live.alarabiya.net/alarabiapublish/english/playlist_dvr.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 113,
+   "id": "TRTWorld.tr",
+   "n": "تي آر تي وورلد",
+   "e": "TRT World",
+   "g": "world",
+   "c": "tr",
+   "l": "en",
+   "q": 1440,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png",
+   "src": [
+    {
+     "u": "https://tv-trtworld.medya.trt.com.tr/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 114,
+   "id": "BBCNews.uk",
+   "n": "بي بي سي نيوز",
+   "e": "BBC News",
+   "g": "world",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://dtil.tmsimg.com/assets/s158142_ld_h15_aa.png?lock=720x540",
+   "src": [
+    {
+     "u": "https://b638a299.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDTmV3c19ITFM/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 115,
+   "id": "ReutersTV.us",
+   "n": "رويترز",
+   "e": "Reuters TV",
+   "g": "world",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/6eQ2nCJ.png",
+   "src": [
+    {
+     "u": "https://amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv/reuters-reuters-hls/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 116,
+   "id": "CNA.sg",
+   "n": "سي إن إيه آسيا",
+   "e": "CNA",
+   "g": "world",
+   "c": "sg",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/awIDugE.png",
+   "src": [
+    {
+     "u": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 117,
+   "id": "CGTN.cn",
+   "n": "الصين الدولية",
+   "e": "CGTN",
+   "g": "world",
+   "c": "cn",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Estrella_TV_Logo_2020.png/500px-Estrella_TV_Logo_2020.png",
+   "src": [
+    {
+     "u": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8"
+    },
+    {
+     "u": "https://english-livebkali.cgtn.com/live/encgtn.m3u8"
+    },
+    {
+     "u": "https://hlspackager.akamaized.net/live/DB/CGTN_ENGLISH/HLS/CGTN_ENGLISH.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 118,
+   "id": "NHKWorldJapan.jp",
+   "n": "اليابان الدولية",
+   "e": "NHK World-Japan",
+   "g": "world",
+   "c": "jp",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/PBS_Kids_logo_%282022%29.svg/960px-PBS_Kids_logo_%282022%29.svg.png",
+   "src": [
+    {
+     "u": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8"
+    },
+    {
+     "u": "https://nhk.lls.pbs.org/index.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 119,
+   "id": "ArirangTV.kr",
+   "n": "أريرانغ الكورية",
+   "e": "Arirang TV",
+   "g": "world",
+   "c": "kr",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Asu5pE9.png",
+   "src": [
+    {
+     "u": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8"
+    },
+    {
+     "u": "https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 121,
+   "id": "BloombergTV.us",
+   "n": "بلومبرغ",
+   "e": "Bloomberg TV",
+   "g": "biz",
+   "c": "us",
+   "l": "en",
+   "q": 2160,
+   "logo": "https://i.imgur.com/OuogLHx.png",
+   "src": [
+    {
+     "u": "https://d8975dc3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9CbG9vbWJlcmdUVlBsdXNfSExT/playlist.m3u8"
+    },
+    {
+     "u": "https://66e4bbba.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnVFZQbHVzX0hMUw/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 122,
+   "id": "BloombergOriginals.us",
+   "n": "بلومبرغ أوريجينالز",
+   "e": "Bloomberg Originals",
+   "g": "biz",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png",
+   "src": [
+    {
+     "u": "https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8"
+    },
+    {
+     "u": "https://2fa38f3b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQmxvb21iZXJnT3JpZ2luYWxzLTFfSExT/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 131,
+   "id": "LoveNature.ca",
+   "n": "طبيعة 4K",
+   "e": "Love Nature",
+   "g": "nature",
+   "c": "ca",
+   "l": "en",
+   "q": 2160,
+   "logo": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png",
+   "src": [
+    {
+     "u": "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 132,
+   "id": "WildEarth.za",
+   "n": "سفاري مباشر",
+   "e": "WildEarth",
+   "g": "nature",
+   "c": "za",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/Vhv5gjN.png",
+   "src": [
+    {
+     "u": "https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8"
+    },
+    {
+     "u": "https://wildearth-xumo.amagi.tv/master.m3u8"
+    },
+    {
+     "u": "https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg01290-wildearth-oando/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 133,
+   "id": "RealWild.uk",
+   "n": "عالم البرية",
+   "e": "Real Wild",
+   "g": "nature",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/T9HHmAO.png",
+   "src": [
+    {
+     "u": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 134,
+   "id": "NatureTime.ca",
+   "n": "وقت الطبيعة",
+   "e": "NatureTime",
+   "g": "nature",
+   "c": "ca",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/72JmyjM.png",
+   "src": [
+    {
+     "u": "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8"
+    },
+    {
+     "u": "https://amg00090-blueantllc-lovenatureau-samsungnz-r3iaz.amagi.tv/playlist/amg00090-blueantllc-lovenatureau-samsungnz/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 135,
+   "id": "TerraMaterWILD.de",
+   "n": "تيرا ماتر",
+   "e": "Terra Mater WILD",
+   "g": "nature",
+   "c": "de",
+   "l": "de",
+   "q": 1080,
+   "logo": "https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/terramaterwild_white.png",
+   "src": [
+    {
+     "u": "https://53ff3982.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9UZXJyYU1hdGVyV2lsZF9ITFM/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 136,
+   "id": "INWILD.nl",
+   "n": "في البرية",
+   "e": "INWILD",
+   "g": "nature",
+   "c": "nl",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://cdn.uc.assets.prezly.com/92770c71-9d6f-400f-8311-38e9cfec52c2/InWild_landscape-green.png",
+   "src": [
+    {
+     "u": "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8"
+    },
+    {
+     "u": "https://amg00861-amg00861c7-stirr-us-8227.playouts.now.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 141,
+   "id": "SpaceLivepoweredbysen.uk",
+   "n": "الفضاء مباشر",
+   "e": "Space Live powered by sen",
+   "g": "science",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://static.frequency.com/studio/itv/channels/1224-400x200.png",
+   "src": [
+    {
+     "u": "https://linear-1224.frequency.stream/dist/lg-uk/1224/hls/master/playlist.m3u8"
+    },
+    {
+     "u": "https://d111bsx9oooqoh.cloudfront.net/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 142,
+   "id": "CuriosityNOW.de",
+   "n": "كيوريوسيتي",
+   "e": "Curiosity NOW",
+   "g": "science",
+   "c": "de",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/gJ9eMaG.png",
+   "src": [
+    {
+     "u": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 143,
+   "id": "InWonder.nl",
+   "n": "عجائب العلم",
+   "e": "InWonder",
+   "g": "science",
+   "c": "nl",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://cdn.uc.assets.prezly.com/1e0b2617-b145-4489-9d63-ba8438489f26/InWonder_portrait-black.png",
+   "src": [
+    {
+     "u": "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8"
+    },
+    {
+     "u": "https://amg00861-amg00861c9-stirr-us-8243.playouts.now.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 144,
+   "id": "TopGear.uk",
+   "n": "توب غير، سيارات",
+   "e": "Top Gear",
+   "g": "science",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/S6Su6QH.png",
+   "src": [
+    {
+     "u": "https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 151,
+   "id": "CGTNDocumentary.cn",
+   "n": "وثائقيات الصين",
+   "e": "CGTN Documentary",
+   "g": "doc",
+   "c": "cn",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/JHv0WxM.png",
+   "src": [
+    {
+     "u": "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8"
+    },
+    {
+     "u": "https://hlspackager.akamaized.net/live/DB/CGTN_DOCUMENTARY/HLS/CGTN_DOCUMENTARY.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 152,
+   "id": "DocumentaryPlus.us",
+   "n": "دوكيومنتري بلس",
+   "e": "Documentary+",
+   "g": "doc",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/x57klfS.png",
+   "src": [
+    {
+     "u": "https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 153,
+   "id": "DocuBayTV.in",
+   "n": "دوكيو باي",
+   "e": "DocuBay TV",
+   "g": "doc",
+   "c": "in",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/OGyeLLR.png",
+   "src": [
+    {
+     "u": "https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 154,
+   "id": "CNAOriginals.sg",
+   "n": "وثائقيات آسيا",
+   "e": "CNA Originals",
+   "g": "doc",
+   "c": "sg",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/hlFQTrB.png",
+   "src": [
+    {
+     "u": "https://amg01082-cna-amg01082c1-vidaa-gb-7580.playouts.now.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 161,
+   "id": "EscapetotheCountry.uk",
+   "n": "بيوت الريف الإنجليزي",
+   "e": "Escape to the Country",
+   "g": "home",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "",
+   "src": [
+    {
+     "u": "https://amg00145-amg00145c11-samsung-au-6579.playouts.now.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 171,
+   "id": "JordanTourism.jo",
+   "n": "السياحة في الأردن",
+   "e": "Jordan Tourism",
+   "g": "travel",
+   "c": "jo",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/gpeIoU9.png",
+   "src": [
+    {
+     "u": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 172,
+   "id": "JordanKitchen.jo",
+   "n": "المطبخ الأردني",
+   "e": "Jordan Kitchen",
+   "g": "travel",
+   "c": "jo",
+   "l": "ar",
+   "q": 1080,
+   "logo": "https://i.imgur.com/B45qcQX.png",
+   "src": [
+    {
+     "u": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 173,
+   "id": "Tastemade.us",
+   "n": "تيست ميد، طبخ",
+   "e": "Tastemade",
+   "g": "travel",
+   "c": "us",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/xP7Ehn8.png",
+   "src": [
+    {
+     "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/tastemade-tastemadevizio/playlist.m3u8"
+    },
+    {
+     "u": "https://tastemade-tdint-rakuten.amagi.tv/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 174,
+   "id": "HorseCountryTV.uk",
+   "n": "عالم الخيل",
+   "e": "Horse & Country TV",
+   "g": "travel",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/1x6zYZr.png",
+   "src": [
+    {
+     "u": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 181,
+   "id": "TRTCocuk.tr",
+   "n": "تي آر تي أطفال",
+   "e": "TRT Cocuk",
+   "g": "kids",
+   "c": "tr",
+   "l": "tr",
+   "q": 1440,
+   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
+   "src": [
+    {
+     "u": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 182,
+   "id": "MoonbugKids.uk",
+   "n": "مون بَغ أطفال",
+   "e": "Moonbug Kids",
+   "g": "kids",
+   "c": "uk",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/auecTS3.png",
+   "src": [
+    {
+     "u": "https://dq2a9ghraf7sw.cloudfront.net/Moonbug.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 183,
+   "id": "ZooMoo.sg",
+   "n": "زوو موو، حيوانات",
+   "e": "ZooMoo",
+   "g": "kids",
+   "c": "sg",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/ciTJrnl.png",
+   "src": [
+    {
+     "u": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8"
+    },
+    {
+     "u": "https://amg01553-blueantmediaasi-zoomoonz-samsungnz-rdufn.amagi.tv/playlist/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "no": 191,
+   "id": "PeaceTVEnglish.ae",
+   "n": "السلام الإنجليزية",
+   "e": "Peace TV English",
+   "g": "islam",
+   "c": "ae",
+   "l": "en",
+   "q": 1080,
+   "logo": "https://i.imgur.com/rjgCM2B.png",
+   "src": [
+    {
+     "u": "https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8"
+    }
+   ]
+  }
+ ]
+}

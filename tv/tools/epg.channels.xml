@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="aljazeera.com" site_id="aja#" lang="ar" xmltv_id="AlJazeera.qa">Al Jazeera Arabic</channel>
+  <channel site="aljazeera.com" site_id="aje#" lang="en" xmltv_id="AlJazeeraEnglish.qa">Al Jazeera English</channel>
+  <channel site="shahid.mbc.net" site_id="387286" lang="ar" xmltv_id="Alarabiya.ae">العربية</channel>
+  <channel site="shahid.mbc.net" site_id="1003218" lang="ar" xmltv_id="AlArabiyaBusiness.ae">العربية Business</channel>
+  <channel site="shahid.mbc.net" site_id="49923733029294" lang="ar" xmltv_id="AlArabiyaPrograms.ae">العربية برامج</channel>
+  <channel site="shahid.mbc.net" site_id="387288" lang="ar" xmltv_id="AlHadath.sa">الحدث</channel>
+  <channel site="shahid.mbc.net" site_id="946946" lang="ar" xmltv_id="AlQuranAlKareemTV.sa">القرآن الكريم</channel>
+  <channel site="shahid.mbc.net" site_id="946942" lang="ar" xmltv_id="AlSunnahAlNabawiyahTV.sa">السنة النبوية</channel>
+  <channel site="shahid.mbc.net" site_id="1001845" lang="ar" xmltv_id="AsharqDiscovery.sa">الشرق ديسكفري</channel>
+  <channel site="shahid.mbc.net" site_id="997605" lang="ar" xmltv_id="AsharqDocumentary.sa">Asharq Documentary</channel>
+  <channel site="shahid.mbc.net" site_id="862837" lang="ar" xmltv_id="AsharqNews.sa">الشرق</channel>
+  <channel site="shahid.mbc.net" site_id="49923697660442" lang="ar" xmltv_id="IqraaArabic.sa">إقرأ</channel>
+  <channel site="shahid.mbc.net" site_id="995495" lang="ar" xmltv_id="SaudiThaqafiyaTV.sa">الثقافية</channel>
+  <channel site="ayn.om" site_id="158/قناة-عمان-العامة" lang="ar" xmltv_id="OmanTV.om">قناة عمان العامة</channel>
+  <channel site="ayn.om" site_id="159/قناة-عمان-الرياضية" lang="ar" xmltv_id="OmanSportsTV.om">قناة عمان الرياضية</channel>
+  <channel site="ayn.om" site_id="160/قناة-عمان-الثقافية" lang="ar" xmltv_id="OmanTVCultural.om">قناة عمان الثقافية</channel>
+  <channel site="ayn.om" site_id="161/قناة-عمان-مباشر" lang="ar" xmltv_id="OmanTVMubashir.om">قناة عمان مباشر</channel>
+  <channel site="sat.tv" site_id="1#38#الريان" lang="ar" xmltv_id="AlRayyanTV.qa">الريان</channel>
+  <channel site="sat.tv" site_id="1#38#الشارقة تي في" lang="ar" xmltv_id="SharjahTV.ae">الشارقة تي في</channel>
+  <channel site="sat.tv" site_id="1#38#الشرقية للأخبار" lang="ar" xmltv_id="AlSharqiyaNews.iq">الشرقية للأخبار</channel>
+  <channel site="sat.tv" site_id="1#38#دولة الكويت - الأولى" lang="ar" xmltv_id="KTV1.kw">دولة الكويت - الأولى</channel>
+  <channel site="sat.tv" site_id="1#38#دولة الكويت - الثانية" lang="ar" xmltv_id="KTV2.kw">دولة الكويت - الثانية</channel>
+  <channel site="sat.tv" site_id="1#38#سكاي نيوز عربية" lang="ar" xmltv_id="SkyNewsArabia.ae">سكاي نيوز عربية</channel>
+  <channel site="sat.tv" site_id="1#38#قطر 2" lang="ar" xmltv_id="QatarTelevision2.qa">قطر 2</channel>
+  <channel site="sat.tv" site_id="1#38#قطر تي في" lang="ar" xmltv_id="QatarTelevision.qa">قطر تي في</channel>
+  <channel site="sat.tv" site_id="1#33#Al Ghad" lang="en" xmltv_id="AlGhadTV.eg">Al Ghad</channel>
+  <channel site="sat.tv" site_id="1#33#CGTN Arabic" lang="en" xmltv_id="CGTNArabic.cn">CGTN Arabic</channel>
+  <channel site="sat.tv" site_id="1#33#CNBC Arabiya" lang="en" xmltv_id="CNBCArabiya.ae">CNBC Arabiya</channel>
+  <channel site="sat.tv" site_id="1#33#France 24 Arabic" lang="en" xmltv_id="France24.fr">France 24 Arabic</channel>
+  <channel site="elcinema.com" site_id="1382" lang="ar" xmltv_id="AlArabyTV2.qa">التلفزيون العربي 2</channel>
+  <channel site="osn.com" site_id="3800" lang="ar" xmltv_id="AlArabyTV.qa">Al Araby TV</channel>
+  <channel site="osn.com" site_id="9396" lang="ar" xmltv_id="RTArabic.ru">RT Arabic</channel>
+  <channel site="bein.com" site_id="entertainment#26" lang="ar" xmltv_id="AlJazeeraDocumentary.qa">26</channel>
+  <channel site="tvplus.com.tr" site_id="3" lang="tr" logo="https://gbzottvsc13.tvplus.com.tr:33207/CPS/images/universal/film/logo/202506/20250623/97/0913405847615eb78424_op_0_XL.webp" xmltv_id="ASpor.tr">A SPOR</channel>
+  <channel site="tvplus.com.tr" site_id="94" lang="tr" logo="https://gbzottvsc13.tvplus.com.tr:33207/CPS/images/universal/film/logo/202505/20250528/98/1056125708555eb78424_op_0_XL.webp" xmltv_id="DW.de">DEUTSCHE WELLE ENGLISH</channel>
+  <channel site="tvplus.com.tr" site_id="76" lang="tr" logo="https://gbzottvsc13.tvplus.com.tr:33207/CPS/images/universal/film/logo/202506/20250623/75/1019317040685eb88428_op_0_XL.webp" xmltv_id="TRTArabi.tr">TRT ARABI</channel>
+  <channel site="tvplus.com.tr" site_id="99" lang="tr" logo="https://gbzottvsc13.tvplus.com.tr:33207/CPS/images/universal/film/logo/202506/20250623/92/1018103992555eb8f42a_op_0_XL.webp" xmltv_id="TRTCocuk.tr">TRT ÇOCUK</channel>
+  <channel site="tvplus.com.tr" site_id="38" lang="tr" logo="https://gbzottvsc13.tvplus.com.tr:33207/CPS/images/universal/film/logo/202506/20250623/77/1024521270725eb88428_op_0_XL.webp" xmltv_id="TRTWorld.tr">TRT World</channel>
+</channels>

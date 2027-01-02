@@ -1,0 +1,63 @@
+name: صيانة الريسيفر
+on:
+  schedule: [{cron: "20 1,7,13,19 * * *"}]
+  workflow_dispatch:
+    inputs: {logos: {description: "نقل الشعارات إلى المستودع", type: boolean, default: false}}
+permissions: {contents: read}
+concurrency: {group: tv-maintain, cancel-in-progress: false}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - name: آخر نتيجة سليمة
+        run: |
+          mkdir -p /tmp/prev
+          for f in state status epg; do curl -fsS -m 40 -o /tmp/prev/$f.json https://raw.githubusercontent.com/${{ github.repository }}/tv-data/$f.json || rm -f /tmp/prev/$f.json; done
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: دليل البرامج
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          git clone -q --depth 1 https://github.com/iptv-org/epg.git /tmp/epg && cd /tmp/epg && npm ci --silent --no-audit --no-fund
+          npm run grab -- --channels=$GITHUB_WORKSPACE/tv/tools/epg.channels.xml --output=/tmp/guide.xml --days=2 --maxConnections=4 --timeout=20000 | tail -5
+      - name: فحص المصادر
+        run: |
+          which ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 tv/tools/maintain.py /tmp/out /tmp/prev /tmp/guide.xml
+      - uses: actions/upload-artifact@v4
+        with: {name: tv-data, path: /tmp/out, retention-days: 7}
+  publish:
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: write, actions: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: tv-data, path: /tmp/out}
+      - name: نشر البيانات بعد التحقق
+        run: |
+          python3 - <<'P'
+          import json
+          s=json.load(open('/tmp/out/status.json')); assert len(s['src'])>=60, 'قائمة ناقصة'
+          P
+          rm -rf /tmp/d && mkdir /tmp/d && cp /tmp/out/*.json /tmp/d && cd /tmp/d && git init -q -b tv-data && git config user.name "tv-maintain" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Receiver data" && git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push -qf https://github.com/${{ github.repository }}.git tv-data
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - id: p
+        run: python3 tv/tools/promote.py /tmp/out
+      - if: inputs.logos
+        run: pip install -q pillow && python3 tv/tools/logos.py
+      - name: تحديث القائمة وملفات M3U
+        if: inputs.logos || steps.p.outputs.changed != '0'
+        run: |
+          python3 tv/tools/build.py
+          git config user.name "tv-maintain" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tv && (git diff --cached --quiet || (git commit -qm "Receiver: update sources" && git pull -q --rebase && git push -q))
+      - name: إبقاء الجدولة فعالة
+        run: gh workflow enable tv-maintain.yml || true
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
