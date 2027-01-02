@@ -99,6 +99,6 @@ function more(p) {
 function save(n, d) { put('rc_copy', d); toast('حُفظت النسخة في الجوال'); if (tab === 'more') page(); }
 function share(n, t) { if (navigator.share) navigator.share({ text: String(t) }).catch(function () {}); else { var a = document.createElement('a'); a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(t); a.download = n + '.txt'; a.click(); } }
 document.addEventListener('visibilitychange', function () { if (!document.hidden) tvs.forEach(function (t) { var x = R[t.r]; if (x) x.back = 1; link(t); }); });
-fetch('data/channels.json?v=9ec1769f').then(function (r) { return r.json(); }).then(function (j) { db = j; if (me && tab !== 'pad') page(); }).catch(function () { toast('تعذر تحميل قائمة القنوات'); });
+fetch('data/channels.json?v=74ab8f11').then(function (r) { return r.json(); }).then(function (j) { db = j; if (me && tab !== 'pad') page(); }).catch(function () { toast('تعذر تحميل قائمة القنوات'); });
 var h = /^#([0-9a-f]{32})([0-9a-f]{48})$/.exec(location.hash); if (h) { history.replaceState(null, '', location.pathname); join(h[1], h[2], true); } else if (tvs.length) { var cu = get('rc_cur', ''); use(tvs.filter(function (t) { return t.r === cu; })[0] || tvs[0]); } else pairPage();
 })();

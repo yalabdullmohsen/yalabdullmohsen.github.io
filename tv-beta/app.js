@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '9ec1769f' };
+var TV = w.TV = { version: '2.0', build: '74ab8f11' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -210,7 +210,7 @@ Engine.prototype = {
   },
   quality: function () { return TV.set.qCh[this.ch.id] || TV.set.quality; },
   clear: function () {
-    clearTimeout(this.to); clearTimeout(this.relax); var v = this.v; v.onplaying = v.onerror = v.onwaiting = v.onended = v.ontimeupdate = null;
+    clearTimeout(this.to); clearTimeout(this.slow); clearTimeout(this.relax); var v = this.v; v.onplaying = v.onerror = v.onwaiting = v.onended = v.ontimeupdate = null;
     if (this.h) { try { this.h.destroy(); } catch (e) { /* مغلق */ } this.h = null; }
     if (v.getAttribute('src') !== null || v.srcObject) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) { /* مغلق */ } }
   },
@@ -220,8 +220,10 @@ Engine.prototype = {
     this.kind = kind || this.pref || TV.dev.engine(); if (this.kind === 'hls' && !mse()) this.kind = 'native'; if (this.kind === 'native' && !nat) return this.fail('format');
     var mine = function (f) { return function (a, b) { if (my === me.token) f(a, b); }; };
     this.to = setTimeout(mine(function () { me.fail('timeout'); }), TV.set.mode === 'weak' ? 25000 : 14000);
+    /* مصدر بطيء الآن: يبدأ بجودة أقل بدل الانتظار، ثم يعود للأعلى عند تحسن السرعة */
+    this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
     var first = mine(function () {
-      if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
+      if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); clearTimeout(me.slow); if (me.h && me.h.__eased) me.h.nextLevel = -1; var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
       me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.on('play');
     });
     v.onplaying = first; v.ontimeupdate = first; v.onwaiting = mine(function () { if (me.ok) me.on('wait'); }); v.onended = mine(function () { me.fail('ended'); });
@@ -252,7 +254,10 @@ Engine.prototype = {
   stall: function () {
     var n = Date.now(), me = this, h = this.h; this.st.stalls = this.st.stalls.filter(function (t) { return n - t < 90000; }); this.st.stalls.push(n);
     /* تقطيع متكرر: يسمح بجودة أقل مؤقتًا ثم يستعيد العالية */
-    if (h && h.__floor && this.st.stalls.length >= 2 && h.config.minAutoBitrate) { h.config.minAutoBitrate = 0; clearTimeout(this.relax); this.relax = setTimeout(function () { if (me.h === h) { h.config.minAutoBitrate = h.__floor; me.st.stalls = []; } }, 90000); }
+    if (h && h.__floor && h.config.minAutoBitrate && (this.st.stalls.length >= 2 || h.bandwidthEstimate < h.__floor)) { h.config.minAutoBitrate = 0; this.ease(h); }
+  },
+  /* يعيد الحد الأدنى العالي فقط عندما تكفي السرعة المقيسة */
+  ease: function (h) { var me = this; clearTimeout(this.relax); this.relax = setTimeout(function check() { if (me.h !== h) return; if (h.bandwidthEstimate > h.__floor * 1.4) { h.config.minAutoBitrate = h.__floor; h.__eased = false; me.st.stalls = []; } else me.relax = setTimeout(check, 30000); }, 60000);
   },
   /* كل ثانية: توقف الوقت، أو تجمد الصورة مع استمرار الصوت، أو توقف الصوت */
   watch: function () {
