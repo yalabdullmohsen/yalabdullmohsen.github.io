@@ -6,7 +6,7 @@ var tries = 0, recall;
 P.live = function () { return TV.multi.on || TV.yt.on || en.state === 'play'; };
 en.on = function (s) {
   var c = P.ch; if (!c || TV.multi.on) return; $('load').className = s === 'load' || s === 'retry' || s === 'wait' ? 'on' : '';
-  if (s === 'load') ui.msg(); if (s === 'play') { ui.msg(); clearTimeout(recall); TV.osd.fill(); if (TV.osd.until > Date.now()) TV.osd.arm(); }
+  if (s === 'load') ui.msg(); if (s === 'slow') ui.toast('مصدر القناة بطيء الآن، ننتظر البث', 9000); if (s === 'play') { ui.msg(); clearTimeout(recall); TV.osd.fill(); if (TV.osd.until > Date.now()) TV.osd.arm(); }
   if (s === 'mute') { V.muted = true; V.play().catch(function () {}); ui.toast('اضغط أي زر لتشغيل الصوت'); P.needTap = true; }
   if (s === 'offline') ui.msg('لا يوجد اتصال بالإنترنت', 'يعود البث وحده عند رجوع الاتصال');
   if (s === 'fail') { ui.msg('القناة متوقفة الآن', 'جُرّبت كل مصادرها. اضغط OK لقناة أخرى، وسيعيد الريسيفر المحاولة كل دقيقة'); clearTimeout(recall); recall = setTimeout(function () { if (P.ch === c && en.state === 'fail') en.start(c); }, 60000); }

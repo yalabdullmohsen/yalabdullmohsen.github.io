@@ -50,7 +50,7 @@ var tt; function trim() { clearTimeout(tt); tt = setTimeout(function () { var k 
 /* الأفضل أولًا: الأصل هو ترتيب القائمة، والمتعطل مؤقتًا يتأخر ولا يُحذف */
 D.rank = function (c) {
   var now = Date.now(), pick = TV.set.srcCh[c.id];
-  return c.src.map(function (s, i) { var p = D.perf(s.u), n = i * 10; if (s.bad) n += 15; if (p.till > now) n += 1000 + p.f; else if (p.ok && p.ms > 7000) n += 11; if (pick === s.u) n = -1; return { s: s, n: n }; })
+  return c.src.map(function (s, i) { var p = D.perf(s.u), n = i * 10 + (s.low ? 200 : 0); if (s.bad) n += 15; if (p.till > now) n += 1000 + p.f; else if (p.ok && p.ms > 7000) n += 11; if (pick === s.u) n = -1; return { s: s, n: n }; })
     .sort(function (a, b) { return a.n - b.n; }).map(function (x) { return x.s; });
 };
 

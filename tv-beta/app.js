@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: 'b696556f' };
+var TV = w.TV = { version: '2.0', build: '6709a78d' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -130,7 +130,7 @@ var tt; function trim() { clearTimeout(tt); tt = setTimeout(function () { var k 
 /* الأفضل أولًا: الأصل هو ترتيب القائمة، والمتعطل مؤقتًا يتأخر ولا يُحذف */
 D.rank = function (c) {
   var now = Date.now(), pick = TV.set.srcCh[c.id];
-  return c.src.map(function (s, i) { var p = D.perf(s.u), n = i * 10; if (s.bad) n += 15; if (p.till > now) n += 1000 + p.f; else if (p.ok && p.ms > 7000) n += 11; if (pick === s.u) n = -1; return { s: s, n: n }; })
+  return c.src.map(function (s, i) { var p = D.perf(s.u), n = i * 10 + (s.low ? 200 : 0); if (s.bad) n += 15; if (p.till > now) n += 1000 + p.f; else if (p.ok && p.ms > 7000) n += 11; if (pick === s.u) n = -1; return { s: s, n: n }; })
     .sort(function (a, b) { return a.n - b.n; }).map(function (x) { return x.s; });
 };
 
@@ -210,7 +210,7 @@ Engine.prototype = {
   },
   quality: function () { return TV.set.qCh[this.ch.id] || TV.set.quality; },
   clear: function () {
-    clearTimeout(this.to); clearTimeout(this.slow); clearTimeout(this.relax); var v = this.v; v.onplaying = v.onerror = v.onwaiting = v.onended = v.ontimeupdate = null;
+    clearTimeout(this.to); clearTimeout(this.slow); clearTimeout(this.up); clearTimeout(this.relax); var v = this.v; v.onplaying = v.onerror = v.onwaiting = v.onended = v.ontimeupdate = null;
     if (this.h) { try { this.h.destroy(); } catch (e) { /* مغلق */ } this.h = null; }
     if (v.getAttribute('src') !== null || v.srcObject) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) { /* مغلق */ } }
   },
@@ -219,12 +219,14 @@ Engine.prototype = {
     var me = this, my = ++this.token, v = this.v, s = this.queue[this.qi], nat = !!v.canPlayType(MIME); this.clear(); this.ok = false; this.src = s; this.at = TV.now();
     this.kind = kind || this.pref || TV.dev.engine(); if (this.kind === 'hls' && !mse()) this.kind = 'native'; if (this.kind === 'native' && !nat) return this.fail('format');
     var mine = function (f) { return function (a, b) { if (my === me.token) f(a, b); }; };
-    this.to = setTimeout(mine(function () { me.fail('timeout'); }), TV.set.mode === 'weak' ? 25000 : 14000);
+    var more = this.qi < this.queue.length - 1, wait = TV.set.mode === 'weak' ? 25000 : more ? 9000 : 14000;
+    /* آخر مصدر والبيانات تصل ببطء: يُمهل بدل إعادة المحاولة من الصفر */
+    this.got = 0; this.to = setTimeout(mine(function () { if (!more && me.bytes() > 60000) { me.on('slow'); me.to = setTimeout(mine(function () { me.fail('timeout'); }), 22000); } else me.fail('timeout'); }), wait);
     /* مصدر بطيء الآن: يبدأ بجودة أقل بدل الانتظار، ثم يعود للأعلى عند تحسن السرعة */
     this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
     var first = mine(function () {
       if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); clearTimeout(me.slow); if (me.h && me.h.__eased) me.h.nextLevel = -1; var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
-      me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.on('play');
+      me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
     });
     v.onplaying = first; v.ontimeupdate = first; v.onwaiting = mine(function () { if (me.ok) me.on('wait'); }); v.onended = mine(function () { me.fail('ended'); });
     if (this.kind === 'hls') {
@@ -249,6 +251,16 @@ Engine.prototype = {
     this.qi = 0; var w = WAIT[this.round++];
     if (w === undefined || (this.only && this.round > 1)) { this.state = 'fail'; return this.on('fail'); }
     this.on('retry'); this.to = setTimeout(function () { if (my === me.token) me.open(); }, w * 1000);
+  },
+  bytes: function () { var h = this.h, f = h && h.streamController && h.streamController.fragCurrent; return f && f.stats ? f.stats.loaded : 0; },
+  /* يعمل على مصدر احتياطي أقل جودة: يقيس سرعة الأصلي كل دقيقتين ويعود إليه عندما تكفي */
+  upgrade: function () {
+    var me = this, c = this.ch, my = this.token, top = c.src.filter(function (x) { return !x.low; })[0]; if (!this.src.low || !top || top.low || this.only) return; clearTimeout(this.up);
+    this.up = setTimeout(function () {
+      if (my !== me.token || me.ch !== c) return; var get = function (u, f) { var x = new XMLHttpRequest(); x.open('GET', u); x.timeout = 9000; if (f) x.responseType = 'arraybuffer'; x.onload = function () { if (my === me.token) (f || seg)(x.status === 200 ? x.response : null); }; x.onerror = x.ontimeout = function () { me.upgrade(); }; x.send(); }, t;
+      var seg = function (m) { var L = String(m || '').split('\n').filter(function (l) { return l && l[0] !== '#'; }), d = +(/#EXTINF:([\d.]+)/.exec(m || '') || [0, 6])[1]; if (!L.length || /STREAM-INF/.test(m)) return me.upgrade(); t = TV.now(); get(new URL(L[L.length - 1].trim(), top.u).href, function (b) { if (b && (TV.now() - t) / 1000 < d * 0.5) { TV.note(c.n, 'عاد للمصدر الأعلى'); D.ok(top.u, 2000); me.start(c); } else me.upgrade(); }); };
+      get(top.u);
+    }, 120000);
   },
   nframes: function () { var q = this.v.getVideoPlaybackQuality && this.v.getVideoPlaybackQuality(); return q ? q.totalVideoFrames : (this.v.webkitDecodedFrameCount || 0); },
   stall: function () {
@@ -452,7 +464,7 @@ var tries = 0, recall;
 P.live = function () { return TV.multi.on || TV.yt.on || en.state === 'play'; };
 en.on = function (s) {
   var c = P.ch; if (!c || TV.multi.on) return; $('load').className = s === 'load' || s === 'retry' || s === 'wait' ? 'on' : '';
-  if (s === 'load') ui.msg(); if (s === 'play') { ui.msg(); clearTimeout(recall); TV.osd.fill(); if (TV.osd.until > Date.now()) TV.osd.arm(); }
+  if (s === 'load') ui.msg(); if (s === 'slow') ui.toast('مصدر القناة بطيء الآن، ننتظر البث', 9000); if (s === 'play') { ui.msg(); clearTimeout(recall); TV.osd.fill(); if (TV.osd.until > Date.now()) TV.osd.arm(); }
   if (s === 'mute') { V.muted = true; V.play().catch(function () {}); ui.toast('اضغط أي زر لتشغيل الصوت'); P.needTap = true; }
   if (s === 'offline') ui.msg('لا يوجد اتصال بالإنترنت', 'يعود البث وحده عند رجوع الاتصال');
   if (s === 'fail') { ui.msg('القناة متوقفة الآن', 'جُرّبت كل مصادرها. اضغط OK لقناة أخرى، وسيعيد الريسيفر المحاولة كل دقيقة'); clearTimeout(recall); recall = setTimeout(function () { if (P.ch === c && en.state === 'fail') en.start(c); }, 60000); }

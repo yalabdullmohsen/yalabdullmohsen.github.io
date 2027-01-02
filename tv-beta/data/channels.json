@@ -108,6 +108,14 @@
    "src": [
     {
      "u": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
+    },
+    {
+     "u": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8",
+     "low": 720
+    },
+    {
+     "u": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist_b900000_t64MzYwcA==.m3u8",
+     "low": 360
     }
    ],
    "a": "تلفزيون الكويت ktv1 الاولى"
@@ -125,6 +133,10 @@
    "src": [
     {
      "u": "https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    },
+    {
+     "u": "https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist_b1500000_t64NzIwcA==.m3u8",
+     "low": 720
     }
    ],
    "a": "ktv2"
@@ -142,6 +154,10 @@
    "src": [
     {
      "u": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
+    },
+    {
+     "u": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8",
+     "low": 720
     }
    ],
    "a": "الاخبار"
@@ -159,6 +175,10 @@
    "src": [
     {
      "u": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+    },
+    {
+     "u": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b2500000_t64NzIwcA==.m3u8",
+     "low": 720
     }
    ]
   },
