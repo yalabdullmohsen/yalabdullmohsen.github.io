@@ -14,7 +14,7 @@ function pair(done) {
   var box = TV.$('tv-test'), L = ['AlJazeera.qa', 'Alarabiya.ae'].map(function (id, i) { var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.style.cssText = 'position:absolute;top:0;height:100%;width:50%;left:' + i * 50 + '%'; box.appendChild(v); var e = new TV.Engine(v, true); setTimeout(function () { if (e.tick) e.start(D.by[id]); }, i * 2000); return { v: v, e: e }; });
   setTimeout(function () { var a = L.map(function (x) { return [x.e.nframes(), x.v.currentTime]; }); setTimeout(function () { var r = L.map(function (x, i) { return x.e.nframes() - a[i][0] > 30 && x.v.currentTime - a[i][1] > 2.5; }), st = L.some(function (x) { return x.e.steals > 1; }); L.forEach(function (x) { clearInterval(x.e.tick); x.e.stop(); box.removeChild(x.v); }); done({ ok: r[0] && r[1] && !st, one: r[0] || r[1] }); }, 5000); }, 12000);
 }
-TV.compat = function () {
+TV.compat = function (auto) {
   ui.clear(); TV.multi.shut(); TV.yt.stop(); TV.player.en.stop(); ui.msg();
   var R = [], out = { at: Date.now(), t: {} }, stop = false, v = ui.push({}, 'modal', '<div class="box"><h2>فحص توافق التلفزيون</h2><div id="tv-test" style="position:relative;width:32rem;height:18rem;margin:0 auto 1.4rem;background:#000"></div><ul class="test"></ul><p class="end"></p><div class="btns"></div></div>'), U = v.el.querySelector('.test'), done = false;
   var add = function (k, n, st, x) { R.push('<li><span>' + TV.esc(n) + '</span><b class="' + st + '">' + TV.esc(x) + '</b></li>'); out.t[k] = (st === 'y' ? 'ok ' : st === 'x' ? 'no ' : '~ ') + x; U.innerHTML = R.slice(-9).join(''); };
@@ -33,7 +33,7 @@ TV.compat = function () {
     done = true; TV.$('tv-test').style.display = 'none'; var h = res.hls && res.hls.ok, n = res.nat && res.nat.ok, E = h ? 'auto' : n ? 'native' : 'auto', drop = res.hls && res.hls.fps && res.hls.drop > 40, q = drop ? 'auto' : 'stable'; out.advice = { eng: E, quality: q, one: res.two && res.two.ok ? 0 : 1 };
     var score = (h || n ? 60 : 0) + (res.uhd && res.uhd.ok ? 15 : 0) + (res.two && res.two.ok ? 10 : 0) + (c.store ? 10 : 0) + (h && n ? 5 : 0); out.score = score; S.set('compat', out);
     say((h || n ? 'النتيجة ' + score + ' من 100. ' : 'لم تعمل عينات البث، وقد يكون السبب الإنترنت. ') + 'المقترح: ' + (E === 'native' ? 'مشغّل التلفاز' : 'المحرك التلقائي') + '، ' + TV.qName(q) + (out.advice.one ? '، وتبديل سريع بدل الشاشة المقسومة' : '، والشاشة المقسومة مفعّلة'));
-    v.el.querySelector('.btns').innerHTML = '<button class="btn f">' + (h || n ? 'تطبيق المقترح' : 'إغلاق') + '</button>'; v.el.querySelector('.btn').onclick = apply; TV.cloud.send({ report: JSON.stringify(out) }); out.can = h || n;
+    v.el.querySelector('.btns').innerHTML = '<button class="btn f">' + (h || n ? 'تطبيق المقترح' : 'إغلاق') + '</button>'; v.el.querySelector('.btn').onclick = apply; TV.cloud.send({ report: JSON.stringify(out) }); out.can = h || n; if (auto) setTimeout(function () { if (!stop) apply(); }, 9000);
   });
   function next() { if (stop) return; var f = Q.shift(); if (f) setTimeout(f, 350); } next();
   function apply() { if (out.can) { TV.set.eng = out.advice.eng; TV.set.quality = out.advice.quality; S.set('one', out.advice.one); TV.save(); ui.toast('طُبّقت الإعدادات على هذا التلفاز'); } ui.pop(); }

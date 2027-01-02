@@ -45,6 +45,9 @@ function leave() { TV.leaving = true; if (TV.dev.app) { try { window.tizen.appli
 /* بعض المتصفحات ترسل الرجوع كتنقل لا كزر */
 try { history.replaceState({ rx: 0 }, ''); history.pushState({ rx: 1 }, ''); } catch (e) { /* لا يدعم */ }
 window.addEventListener('popstate', function () { if (TV.leaving) return; if (Date.now() - lastAt < 300 && down === 'back') { history.pushState({ rx: 1 }, ''); return; } if (K.press('back', {})) history.pushState({ rx: 1 }, ''); else leave(); });
+/* سامسونج: أول ضغطة تفتح ملء الشاشة مع الصوت، وأول تشغيل يعرض رمز الجوال مباشرة */
+var full1 = TV.dev.auto === 'tizen' && !TV.dev.app;
+document.addEventListener('click', function () { P.tap(); if (!full1) return; full1 = false; var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen, p; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return; try { p = f.call(e); if (p && p.catch) p.catch(function () { /* يبقى الزر ظاهرًا في الشريط */ }); } catch (x) { /* غير مدعوم */ } }, true);
 $('hit').addEventListener('click', function () { P.tap(); if (TV.wake()) return; if (ui.open()) ui.clear(); else if ($('osd').className) ui.menu(); else TV.osd.show(); });
 document.addEventListener('wheel', function (e) { if (!ui.open() && TV.isTV) e.preventDefault(); }, { passive: false });
 var tx; document.addEventListener('touchstart', function (e) { tx = ui.open() ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true }); document.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], x = t.clientX - tx[0], y = t.clientY - tx[1]; if (Math.abs(y) > 90 && Math.abs(y) > Math.abs(x)) P.step(y < 0 ? 1 : -1); else if (x > 90) ui.quick(); });
@@ -63,8 +66,8 @@ function boot() {
     var c = q && (D.byLink(q[1].replace(/\W/g, '-')) || D.by[q[1]]) || null, st = TV.set.start, first = !S.get('last', null);
     if (!c && two) { var ids = two[1].split(','); if (ids.every(function (i) { return D.by[i]; })) { TV.multi.open(ids); c = 1; } }
     if (!c) { c = D.by[st] || D.by[S.get('last', '')]; if (c && !D.visible(c)) c = null; } if (!c) c = D.list(TV.set.kids ? 'kids' : 'all')[0];
-    if (c !== 1) P.play(c, !!q && !TV.set.pin); if (st === 'menu' || first) setTimeout(function () { if (!ui.open()) ui.menu(); }, first ? 2500 : 0);
-    if (first) ui.toast('OK القائمة، والأسهم للتنقل، ويسار للقائمة السريعة', 8000);
+    if (c !== 1) P.play(c, !!q && !TV.set.pin); if (st === 'menu' || first) setTimeout(function () { if (ui.open()) return; if (first && TV.dev.auto === 'tizen') TV.cloud.pair(); else ui.menu(); }, first ? 2500 : 0);
+    if (first && TV.dev.auto !== 'tizen') ui.toast('OK القائمة، والأسهم للتنقل، ويسار للقائمة السريعة', 8000);
     setTimeout(function () { D.refresh(); TV.epg.load(); TV.cloud.start(); }, 2500);
   }).catch(function () { ui.msg('تعذر تحميل القنوات', 'تحقق من الإنترنت. يعيد الريسيفر المحاولة كل عشر ثوانٍ'); setTimeout(boot, 10000); });
 }

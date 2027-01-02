@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '2765fd96' };
+var TV = w.TV = { version: '2.0', build: '8e84262d' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -890,7 +890,7 @@ function pair(done) {
   var box = TV.$('tv-test'), L = ['AlJazeera.qa', 'Alarabiya.ae'].map(function (id, i) { var v = document.createElement('video'); v.muted = true; v.setAttribute('playsinline', ''); v.style.cssText = 'position:absolute;top:0;height:100%;width:50%;left:' + i * 50 + '%'; box.appendChild(v); var e = new TV.Engine(v, true); setTimeout(function () { if (e.tick) e.start(D.by[id]); }, i * 2000); return { v: v, e: e }; });
   setTimeout(function () { var a = L.map(function (x) { return [x.e.nframes(), x.v.currentTime]; }); setTimeout(function () { var r = L.map(function (x, i) { return x.e.nframes() - a[i][0] > 30 && x.v.currentTime - a[i][1] > 2.5; }), st = L.some(function (x) { return x.e.steals > 1; }); L.forEach(function (x) { clearInterval(x.e.tick); x.e.stop(); box.removeChild(x.v); }); done({ ok: r[0] && r[1] && !st, one: r[0] || r[1] }); }, 5000); }, 12000);
 }
-TV.compat = function () {
+TV.compat = function (auto) {
   ui.clear(); TV.multi.shut(); TV.yt.stop(); TV.player.en.stop(); ui.msg();
   var R = [], out = { at: Date.now(), t: {} }, stop = false, v = ui.push({}, 'modal', '<div class="box"><h2>فحص توافق التلفزيون</h2><div id="tv-test" style="position:relative;width:32rem;height:18rem;margin:0 auto 1.4rem;background:#000"></div><ul class="test"></ul><p class="end"></p><div class="btns"></div></div>'), U = v.el.querySelector('.test'), done = false;
   var add = function (k, n, st, x) { R.push('<li><span>' + TV.esc(n) + '</span><b class="' + st + '">' + TV.esc(x) + '</b></li>'); out.t[k] = (st === 'y' ? 'ok ' : st === 'x' ? 'no ' : '~ ') + x; U.innerHTML = R.slice(-9).join(''); };
@@ -909,7 +909,7 @@ TV.compat = function () {
     done = true; TV.$('tv-test').style.display = 'none'; var h = res.hls && res.hls.ok, n = res.nat && res.nat.ok, E = h ? 'auto' : n ? 'native' : 'auto', drop = res.hls && res.hls.fps && res.hls.drop > 40, q = drop ? 'auto' : 'stable'; out.advice = { eng: E, quality: q, one: res.two && res.two.ok ? 0 : 1 };
     var score = (h || n ? 60 : 0) + (res.uhd && res.uhd.ok ? 15 : 0) + (res.two && res.two.ok ? 10 : 0) + (c.store ? 10 : 0) + (h && n ? 5 : 0); out.score = score; S.set('compat', out);
     say((h || n ? 'النتيجة ' + score + ' من 100. ' : 'لم تعمل عينات البث، وقد يكون السبب الإنترنت. ') + 'المقترح: ' + (E === 'native' ? 'مشغّل التلفاز' : 'المحرك التلقائي') + '، ' + TV.qName(q) + (out.advice.one ? '، وتبديل سريع بدل الشاشة المقسومة' : '، والشاشة المقسومة مفعّلة'));
-    v.el.querySelector('.btns').innerHTML = '<button class="btn f">' + (h || n ? 'تطبيق المقترح' : 'إغلاق') + '</button>'; v.el.querySelector('.btn').onclick = apply; TV.cloud.send({ report: JSON.stringify(out) }); out.can = h || n;
+    v.el.querySelector('.btns').innerHTML = '<button class="btn f">' + (h || n ? 'تطبيق المقترح' : 'إغلاق') + '</button>'; v.el.querySelector('.btn').onclick = apply; TV.cloud.send({ report: JSON.stringify(out) }); out.can = h || n; if (auto) setTimeout(function () { if (!stop) apply(); }, 9000);
   });
   function next() { if (stop) return; var f = Q.shift(); if (f) setTimeout(f, 350); } next();
   function apply() { if (out.can) { TV.set.eng = out.advice.eng; TV.set.quality = out.advice.quality; S.set('one', out.advice.one); TV.save(); ui.toast('طُبّقت الإعدادات على هذا التلفاز'); } ui.pop(); }
@@ -949,7 +949,7 @@ function cmd(d) {
   else if (a === 'quality' && TV.Q.some(function (q) { return q[0] === d.v; })) { TV.save('quality', d.v); P.requality(); } else if (a === 'sleep') { TV.sleepAt = d.v > 0 && d.v <= 240 ? Date.now() + d.v * 60000 : 0; ui.toast(TV.sleepAt ? 'يتوقف الريسيفر ' + TV.time(TV.sleepAt) : 'أُلغي مؤقت النوم'); }
   else if (a === 'rename' && typeof d.n === 'string' && TV.fav.lists()[d.i]) { TV.fav.lists()[d.i].n = d.n.slice(0, 30) || 'قائمة'; TV.fav.save(); }
   else if (a === 'export') C.send({ data: TV.exportData() }); else if (a === 'import') ui.gate(function () { ui.ask('استيراد المفضلة والإعدادات؟', 'تحل محل الموجودة على هذا التلفاز', [['استيراد', function () { ui.toast(TV.importData(d.data) ? 'تم الاستيراد' : 'النسخة غير صالحة'); C.push(true); }], ['إلغاء', null]]); });
-  else if (a === 'name' && typeof d.n === 'string') TV.save('name', d.n.slice(0, 24)); else if (a === 'list') C.list();
+  else if (a === 'name' && typeof d.n === 'string') TV.save('name', d.n.slice(0, 24)); else if (a === 'list') C.list(); else if (a === 'check') TV.compat(true);
   C.push();
 }
 C.list = function () { C.send({ favs: TV.fav.lists(), yt: S.get('yt', 0), kids: TV.set.kids, ad: TV.adhan.state() }); };
@@ -1024,6 +1024,9 @@ function leave() { TV.leaving = true; if (TV.dev.app) { try { window.tizen.appli
 /* بعض المتصفحات ترسل الرجوع كتنقل لا كزر */
 try { history.replaceState({ rx: 0 }, ''); history.pushState({ rx: 1 }, ''); } catch (e) { /* لا يدعم */ }
 window.addEventListener('popstate', function () { if (TV.leaving) return; if (Date.now() - lastAt < 300 && down === 'back') { history.pushState({ rx: 1 }, ''); return; } if (K.press('back', {})) history.pushState({ rx: 1 }, ''); else leave(); });
+/* سامسونج: أول ضغطة تفتح ملء الشاشة مع الصوت، وأول تشغيل يعرض رمز الجوال مباشرة */
+var full1 = TV.dev.auto === 'tizen' && !TV.dev.app;
+document.addEventListener('click', function () { P.tap(); if (!full1) return; full1 = false; var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen, p; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return; try { p = f.call(e); if (p && p.catch) p.catch(function () { /* يبقى الزر ظاهرًا في الشريط */ }); } catch (x) { /* غير مدعوم */ } }, true);
 $('hit').addEventListener('click', function () { P.tap(); if (TV.wake()) return; if (ui.open()) ui.clear(); else if ($('osd').className) ui.menu(); else TV.osd.show(); });
 document.addEventListener('wheel', function (e) { if (!ui.open() && TV.isTV) e.preventDefault(); }, { passive: false });
 var tx; document.addEventListener('touchstart', function (e) { tx = ui.open() ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true }); document.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], x = t.clientX - tx[0], y = t.clientY - tx[1]; if (Math.abs(y) > 90 && Math.abs(y) > Math.abs(x)) P.step(y < 0 ? 1 : -1); else if (x > 90) ui.quick(); });
@@ -1042,8 +1045,8 @@ function boot() {
     var c = q && (D.byLink(q[1].replace(/\W/g, '-')) || D.by[q[1]]) || null, st = TV.set.start, first = !S.get('last', null);
     if (!c && two) { var ids = two[1].split(','); if (ids.every(function (i) { return D.by[i]; })) { TV.multi.open(ids); c = 1; } }
     if (!c) { c = D.by[st] || D.by[S.get('last', '')]; if (c && !D.visible(c)) c = null; } if (!c) c = D.list(TV.set.kids ? 'kids' : 'all')[0];
-    if (c !== 1) P.play(c, !!q && !TV.set.pin); if (st === 'menu' || first) setTimeout(function () { if (!ui.open()) ui.menu(); }, first ? 2500 : 0);
-    if (first) ui.toast('OK القائمة، والأسهم للتنقل، ويسار للقائمة السريعة', 8000);
+    if (c !== 1) P.play(c, !!q && !TV.set.pin); if (st === 'menu' || first) setTimeout(function () { if (ui.open()) return; if (first && TV.dev.auto === 'tizen') TV.cloud.pair(); else ui.menu(); }, first ? 2500 : 0);
+    if (first && TV.dev.auto !== 'tizen') ui.toast('OK القائمة، والأسهم للتنقل، ويسار للقائمة السريعة', 8000);
     setTimeout(function () { D.refresh(); TV.epg.load(); TV.cloud.start(); }, 2500);
   }).catch(function () { ui.msg('تعذر تحميل القنوات', 'تحقق من الإنترنت. يعيد الريسيفر المحاولة كل عشر ثوانٍ'); setTimeout(boot, 10000); });
 }

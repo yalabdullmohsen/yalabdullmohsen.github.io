@@ -31,7 +31,7 @@ function cmd(d) {
   else if (a === 'quality' && TV.Q.some(function (q) { return q[0] === d.v; })) { TV.save('quality', d.v); P.requality(); } else if (a === 'sleep') { TV.sleepAt = d.v > 0 && d.v <= 240 ? Date.now() + d.v * 60000 : 0; ui.toast(TV.sleepAt ? 'يتوقف الريسيفر ' + TV.time(TV.sleepAt) : 'أُلغي مؤقت النوم'); }
   else if (a === 'rename' && typeof d.n === 'string' && TV.fav.lists()[d.i]) { TV.fav.lists()[d.i].n = d.n.slice(0, 30) || 'قائمة'; TV.fav.save(); }
   else if (a === 'export') C.send({ data: TV.exportData() }); else if (a === 'import') ui.gate(function () { ui.ask('استيراد المفضلة والإعدادات؟', 'تحل محل الموجودة على هذا التلفاز', [['استيراد', function () { ui.toast(TV.importData(d.data) ? 'تم الاستيراد' : 'النسخة غير صالحة'); C.push(true); }], ['إلغاء', null]]); });
-  else if (a === 'name' && typeof d.n === 'string') TV.save('name', d.n.slice(0, 24)); else if (a === 'list') C.list();
+  else if (a === 'name' && typeof d.n === 'string') TV.save('name', d.n.slice(0, 24)); else if (a === 'list') C.list(); else if (a === 'check') TV.compat(true);
   C.push();
 }
 C.list = function () { C.send({ favs: TV.fav.lists(), yt: S.get('yt', 0), kids: TV.set.kids, ad: TV.adhan.state() }); };
