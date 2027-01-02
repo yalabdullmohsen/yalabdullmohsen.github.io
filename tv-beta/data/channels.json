@@ -245,12 +245,16 @@
    "g": "quran",
    "c": "sa",
    "l": "ar",
-   "q": 384,
+   "q": 720,
    "logo": "logo/AlQuranAlKareemTV.sa.webp",
    "src": [
     {
+     "u": "https://win.holol.com/live/quran/playlist.m3u8"
+    },
+    {
      "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
-     "pic": 0.927
+     "pic": 0.927,
+     "low": 384
     }
    ],
    "a": "الحرم المكي مكه بث مكة"

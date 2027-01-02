@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '69807c6e' };
+var TV = w.TV = { version: '2.0', build: '3f91fe5e' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -263,7 +263,7 @@ Engine.prototype = {
     return false;
   },
   /* صورة 16:9 محفوظة بأبعاد أضيق أو بحواف سوداء داخلها (pic = الجزء المرئي من الارتفاع): تُمد لتملأ الشاشة */
-  fit: function () { var v = this.v, p = this.src.pic || 1, r = v.videoWidth / (v.videoHeight || 1); v.style.objectFit = this.src.pic || r < 1.7 ? 'fill' : ''; v.style.transform = p < 1 ? 'scaleY(' + (1 / p).toFixed(3) + ')' : ''; },
+  fit: function () { var v = this.v, w = v.clientWidth / (v.clientHeight || 1), on = w > 1.6 && w < 2.4, p = on && this.src.pic || 1; v.style.objectFit = on && v.videoWidth / (v.videoHeight || 1) < 1.7 ? 'fill' : ''; v.style.transform = p < 1 ? 'scaleY(' + (1 / p).toFixed(3) + ')' : ''; },
   bytes: function () { var h = this.h, f = h && h.streamController && h.streamController.fragCurrent; return f && f.stats ? f.stats.loaded : 0; },
   /* يعمل على مصدر احتياطي أقل جودة: يقيس سرعة الأصلي كل دقيقتين ويعود إليه عندما تكفي */
   upgrade: function () {
