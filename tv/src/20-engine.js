@@ -45,7 +45,7 @@ Engine.prototype = {
     /* آخر مصدر والبيانات تصل ببطء: يُمهل بدل إعادة المحاولة من الصفر */
     this.got = 0; this.to = setTimeout(mine(function () { if (!more && me.bytes() > 60000) { me.on('slow'); me.to = setTimeout(mine(function () { me.fail('timeout'); }), 22000); } else me.fail('timeout'); }), wait);
     /* مصدر بطيء الآن: يبدأ بجودة أقل بدل الانتظار، ثم يعود للأعلى عند تحسن السرعة */
-    this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
+    this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (!me.ok && more && me.crawl()) return me.fail('slow'); if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
     var first = mine(function () {
       if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); clearTimeout(me.slow); if (me.h && me.h.__eased) me.h.nextLevel = -1; var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
       me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
@@ -73,6 +73,13 @@ Engine.prototype = {
     this.qi = 0; var w = WAIT[this.round++];
     if (w === undefined || (this.only && this.round > 1)) { this.state = 'fail'; return this.on('fail'); }
     this.on('retry'); this.to = setTimeout(function () { if (my === me.token) me.open(); }, w * 1000);
+  },
+  /* الخادم نفسه بطيء: المقطع الأول يحتاج أكثر من 7 ثوانٍ أخرى، فينتقل إلى خادم آخر إن وُجد */
+  crawl: function () {
+    var h = this.h, f = h && h.streamController && h.streamController.fragCurrent, s = f && f.stats, el, rate, host = function (u) { return u.split('/')[2]; }, cur = host(this.src.u), q = this.queue, j, i = this.qi;
+    if (!s || !s.loaded || !s.total || (h.levels.length > 1 && !h.__eased)) return false; el = (performance.now() - s.loading.start) / 1000; rate = s.loaded / el; if (el < 2 || (s.total - s.loaded) / rate < 7) return false;
+    for (j = i + 1; j < q.length; j++) if (host(q[j].u) !== cur) { this.queue = q.slice(0, i + 1).concat(q.slice(j, j + 1), q.slice(i + 1, j), q.slice(j + 1)); return true; }
+    return false;
   },
   bytes: function () { var h = this.h, f = h && h.streamController && h.streamController.fragCurrent; return f && f.stats ? f.stats.loaded : 0; },
   /* يعمل على مصدر احتياطي أقل جودة: يقيس سرعة الأصلي كل دقيقتين ويعود إليه عندما تكفي */
