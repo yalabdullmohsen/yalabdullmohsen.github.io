@@ -60,7 +60,7 @@ M.open = function (ids, entry) {
 M.layout = function () { var L = M.ids.length > 2 ? LAY.four : LAY[M.lay]; M.cells.forEach(function (c, i) { var r = M.full ? (i === M.act ? [0, 0, 100, 100] : [0, 0, 0, 0]) : L[i] || [0, 0, 0, 0], s = c.el.style; s.left = r[0] + '%'; s.top = r[1] + '%'; s.width = r[2] + '%'; s.height = r[3] + '%'; s.zIndex = i; c.el.classList.toggle('act', i === M.act && !M.full); c.el.lastChild.textContent = D.by[M.ids[i]].n; }); M.sound(); };
 M.sound = function () { M.cells.forEach(function (c, i) { c.v.muted = i !== M.act || !!P.mute || !!P.needTap; c.v.volume = TV.set.vol / 100; }); };
 M.pick = function (i) { M.act = (i + M.cells.length) % M.cells.length; M.layout(); ui.toast('الصوت: ' + D.by[M.ids[M.act]].n, 1600); TV.cloud.push(); };
-M.swap = function () { if (M.cells.length < 2) return; var a = M.act, b = (a + 1) % M.cells.length, t = M.ids[a], c = M.cells[a]; M.ids[a] = M.ids[b]; M.ids[b] = t; M.cells[a] = M.cells[b]; M.cells[b] = c; M.cells.forEach(function (c, i) { c.el.onclick = function () { M.pick(i); }; }); M.layout(); };
+M.swap = function () { if (M.cells.length < 2) return; var a = M.act, b = (a + 1) % M.cells.length, t = M.ids[a], c = M.cells[a]; M.ids[a] = M.ids[b]; M.ids[b] = t; M.cells[a] = M.cells[b]; M.cells[b] = c; M.act = b; M.cells.forEach(function (c, i) { c.el.onclick = function () { M.pick(i); }; }); M.layout(); };
 M.setLay = function (l) { M.lay = l; S.set('lay', l); M.full = false; M.layout(); };
 M.toggleFull = function () { M.full = !M.full; M.layout(); };
 M.all = function (f) { M.cells.forEach(function (c) { f(c.e); }); };

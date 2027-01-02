@@ -1,6 +1,6 @@
 /* ملفات الريسيفر فقط: الصفحات والبيانات من الشبكة أولًا، والملفات المرقمة من الذاكرة. البث لا يمر من هنا */
-var N = 'rx-74ab8f11';
-self.addEventListener('install', function (e) { e.waitUntil(caches.open(N).then(function (c) { return c.addAll(['./', 'app.css?v=74ab8f11', 'app.js?v=74ab8f11', 'hls.min.js?v=1.7.5', 'data/channels.json?v=74ab8f11']); }).then(function () { return self.skipWaiting(); })); });
+var N = 'rx-b696556f';
+self.addEventListener('install', function (e) { e.waitUntil(caches.open(N).then(function (c) { return c.addAll(['./', 'app.css?v=b696556f', 'app.js?v=b696556f', 'hls.min.js?v=1.7.5', 'data/channels.json?v=b696556f']); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { var p = self.registration.scope; e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('rx-') === 0 && n !== N && !/tv-beta/.test(p); }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url); if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.indexOf(new URL(self.registration.scope).pathname) || /\.m3u8?$|version\.json|\/v1\//.test(u.pathname)) return;
