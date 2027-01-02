@@ -14,6 +14,13 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 #yt{display:none}
 #yt.on{display:block}
 #yt.on,#yt iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0;pointer-events:none}
+#v2,#lab{display:none}
+.two #v,.two #v2{display:block;position:fixed;top:25%;width:50%;height:50%;background:#000}
+.two #v{left:50%}
+.two #v2{left:0}
+.two #lab{display:flex;position:fixed;top:76%;left:0;right:0;font-size:3.4vh;text-align:center}
+#lab span{flex:1;color:#8fa298}
+#lab .a{color:#e9bd5b;font-weight:700}
 #menu{position:fixed;top:0;right:0;width:62vw;height:100%;background:#0b1512;display:none}
 #menu.on{display:block}
 #cats{position:absolute;top:0;right:0;width:36%;height:100%;padding:4vh 0;overflow-y:auto;background:#07100d}
@@ -41,10 +48,10 @@ html,body{height:100%;background:#000;color:#fff;font:500 3.3vh Plex,"Geeza Pro"
 #num{position:fixed;top:5vh;left:4vw;font-size:11vh;font-weight:700;color:#e9bd5b;text-shadow:0 0 1vh #000}
 @media(max-width:700px){#menu{width:100%}.r .n{width:9vw}.r .g{margin-left:3vw}}
 </style></head><body>
-<video id="v" autoplay playsinline></video><div id="yt"></div><div id="hit"></div>
+<video id="v" autoplay playsinline></video><video id="v2" playsinline muted></video><div id="lab"><span></span><span></span></div><div id="yt"></div><div id="hit"></div>
 <div id="menu"><div id="cats"></div><div id="list"></div></div>
 <div id="bar"><i id="bn"></i><b id="bt"></b><p id="bp"></p></div><div id="num"></div>
-<script src="channels.js?13"></script><script src="hls.min.js"></script>
+<script src="channels.js?14"></script><script src="hls.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},v=$('v'),menu=$('menu'),bar=$('bar');
@@ -65,11 +72,11 @@ else if(s.indexOf('#EXTVLCOPT')===0)skip=true;
 else if(s.indexOf('https://')===0&&!skip&&byId[id]&&byId[id].u.indexOf(s)<0)byId[id].u.push(s)}};x.send()}catch(e){}}
 
 function info(t,keep){if(!cur)return;$('bn').textContent=cur.no;$('bt').textContent=cur.n;$('bp').textContent=t;bar.className='on';clearTimeout(barT);if(!keep)barT=setTimeout(function(){bar.className=''},4500)}
-function stop(){clearTimeout(timer);if(hls){hls.destroy();hls=null}v.onplaying=v.onerror=null;$('yt').className='';$('yt').innerHTML='';yp=null;v.removeAttribute('src');try{v.load()}catch(e){}}
+function stop(){clearTimeout(timer);while(duo.length)duo.pop()();document.body.className='';v.muted=needTap;if(hls){hls.destroy();hls=null}v.onplaying=v.onerror=null;$('yt').className='';$('yt').innerHTML='';yp=null;v.removeAttribute('src');try{v.load()}catch(e){}}
 function play(c){cur=c;set('last',c.i);var my=++token,u=c.u.slice(),A=[],k;
 var nat=!!v.canPlayType('application/vnd.apple.mpegurl'),mse=window.Hls&&Hls.isSupported();
 for(k=0;k<u.length;k++){if(u[k].indexOf('yt:')===0){A.push([u[k],2]);continue}if(mse)A.push([u[k],1]);if(nat&&(tv||!mse))A.push([u[k],0])}
-info('جارٍ التشغيل',true);var n=-1;
+info('جارٍ التشغيل',true);if(c.two)return dual(c,my);var n=-1;
 function next(){if(my!==token)return;stop();n++;
 if(n>=A.length){bad[c.i]=1;info(OFF,true);draw();return}
 var url=A[n][0],done=false;function fail(){if(done||my!==token)return;done=true;next()}
@@ -89,8 +96,17 @@ function start(){if(mine!==token)return;box.appendChild(f);box.className='on';wi
 yp=new YT.Player(f,{events:{onReady:function(e){if(mine===token)e.target.playVideo()},onError:function(){if(mine===token)fail()},onStateChange:function(e){if(mine!==token)return;if(e.data===1)ok();else if(e.data===-1)wait()}}})}
 if(window.YT&&YT.Player)return start();window.onYouTubeIframeAPIReady=start;
 if(!$('ytapi')){var s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=function(){s.parentNode.removeChild(s);fail()};document.head.appendChild(s)}}
+// قناتان معًا: الصوت لواحدة، والسهمان يمين ويسار ينقلانه
+var duo=[],ear=0;
+function hear(k){ear=k;v.muted=needTap||k!==0;$('v2').muted=needTap||k!==1;var L=$('lab').children;L[0].className=k===0?'a':'';L[1].className=k===1?'a':''}
+function dual(c,my){stop();document.body.className='two';c.two.forEach(function(id,s){var e=s?$('v2'):v,u=byId[id].u,n=-1,h=null,dead=false,w;$('lab').children[s].textContent=byId[id].n;
+function next(){if(dead||my!==token)return;clearTimeout(w);if(h){h.destroy();h=null}n=(n+1)%u.length;
+if(window.Hls&&Hls.isSupported()){h=new Hls({maxBufferLength:12,capLevelToPlayerSize:true});h.on(Hls.Events.ERROR,function(x,d){if(d.fatal){clearTimeout(w);w=setTimeout(next,2500)}});h.on(Hls.Events.MANIFEST_PARSED,run);h.loadSource(u[n]);h.attachMedia(e)}else{e.src=u[n];run()}}
+function run(){var p=e.play();if(p&&p['catch'])p['catch'](function(x){if(x&&x.name==='NotAllowedError'){needTap=true;hear(ear);e.play()}})}
+e.onplaying=function(){if(my===token)info(needTap?'اضغط OK لتشغيل الصوت':'السهمان يمين ويسار: نقل الصوت بين القناتين',needTap)};
+duo.push(function(){dead=true;clearTimeout(w);if(h)h.destroy();e.onplaying=null;e.removeAttribute('src');try{e.load()}catch(x){}});next()});hear(0)}
 function go(){var p=v.play();if(p&&p['catch'])p['catch'](function(e){if(e&&e.name==='NotAllowedError'){needTap=true;v.muted=true;var q=v.play();if(q&&q['catch'])q['catch'](function(){})}})}
-function sound(){if(!needTap)return false;needTap=false;v.muted=false;go();info('OK للقائمة، والسهمان لتغيير القناة');return true}
+function sound(){if(!needTap)return false;needTap=false;if(cur.two){hear(ear);info('السهمان يمين ويسار: نقل الصوت بين القناتين');return true}v.muted=false;go();info('OK للقائمة، والسهمان لتغيير القناة');return true}
 // انقطاع البث أثناء المشاهدة: إعادة اتصال تلقائية
 var lt=0,st=0;setInterval(function(){if(!cur||yp||bad[cur.i]||!good[cur.i]||v.readyState===0){st=0;return}if(v.currentTime===lt){st++;if(st>=5){st=0;play(cur)}}else st=0;lt=v.currentTime},4000);
 window.addEventListener('online',function(){if(cur)play(cur)});
@@ -124,7 +140,7 @@ if(k>=48&&k<=57)digit(k-48);else if(k>=96&&k<=105)digit(k-96);
 else if(k===13)on?pick():open();
 else if(k===38)on?move(-1):step(1);else if(k===40)on?move(1):step(-1);
 else if(k===33||k===427||e.key==='ChannelUp')on?move(-8):step(1);else if(k===34||k===428||e.key==='ChannelDown')on?move(8):step(-1);
-else if(k===37||k===39){if(!on)open();else{var q=(CATS.indexOf(cat)+(k===37?1:-1)+CATS.length)%CATS.length;setCat(CATS[q])}}
+else if(k===37||k===39){if(!on&&cur&&cur.two)hear(k===39?0:1);else if(!on)open();else{var q=(CATS.indexOf(cat)+(k===37?1:-1)+CATS.length)%CATS.length;setCat(CATS[q])}}
 else if(k===405||e.key==='ColorF2Yellow'||k===70)star(on?view[foc]:cur);
 else if(k===8||k===27||k===461||k===10009){if(on)close();else if(tv)leave();else u=false}
 else u=false;
@@ -133,6 +149,8 @@ $('hit').onclick=function(){if(!sound())menu.className==='on'?close():open()};
 $('cats').onclick=function(e){var c=e.target.getAttribute('data-c');if(c!==null)setCat(CATS[+c])};
 $('list').onclick=function(e){var t=e.target;while(t&&t!==this&&t.getAttribute('data-k')===null)t=t.parentNode;if(t&&t!==this){foc=+t.getAttribute('data-k');pick()}};
 if('wakeLock' in navigator)document.addEventListener('click',function(){navigator.wakeLock.request('screen')['catch'](function(){})});
-refresh();window.RX={CH:CH,play:play};play(byId[get('last','')]||CH[0]);
+refresh();window.RX={CH:CH,play:play};// رابط مباشر لقناة: ?c=AlJazeera-qa
+var want=(location.search.match(/[?&]c=([\w-]+)/)||[])[1],first=null;for(i=0;i<CH.length;i++)if(CH[i].i.replace(/\W/g,'-')===want)first=CH[i];
+play(first||byId[get('last','')]||CH[0]);
 })();
 </script></body></html>
