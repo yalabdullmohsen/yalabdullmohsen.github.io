@@ -104,7 +104,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/kG0d8Ay.png",
+   "logo": "logo/KTV1.kw.webp",
    "src": [
     {
      "u": "https://kwtktv1ta.cdn.mangomolo.com/ktv1/smil:ktv1.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
@@ -129,7 +129,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/hB57mNh.png",
+   "logo": "logo/KTV2.kw.webp",
    "src": [
     {
      "u": "https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
@@ -150,7 +150,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/erZ0Ol1.png",
+   "logo": "logo/KTVNews.kw.webp",
    "src": [
     {
      "u": "https://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist_b8000000_t64MTA4MHA=.m3u8"
@@ -164,7 +164,8 @@
      "low": 360
     }
    ],
-   "a": "الاخبار"
+   "a": "الاخبار",
+   "dark": 1
   },
   {
    "no": 4,
@@ -175,7 +176,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/R1hGX1d.png",
+   "logo": "logo/KTVSport.kw.webp",
    "src": [
     {
      "u": "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
@@ -195,7 +196,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/naVEZtj.png",
+   "logo": "logo/KTVAlQurain.kw.webp",
    "src": [
     {
      "u": "https://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist_b4000000_t64MTA4MHA=.m3u8"
@@ -211,7 +212,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/hqEbc49.png",
+   "logo": "logo/KTVEthraa.kw.webp",
    "src": [
     {
      "u": "https://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
@@ -227,7 +228,7 @@
    "c": "kw",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/jg3VAxO.png",
+   "logo": "logo/KTVArabe.kw.webp",
    "src": [
     {
      "u": "https://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
@@ -243,7 +244,7 @@
    "c": "sa",
    "l": "ar",
    "q": 384,
-   "logo": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+   "logo": "logo/AlQuranAlKareemTV.sa.webp",
    "src": [
     {
      "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8"
@@ -260,7 +261,7 @@
    "c": "sa",
    "l": "ar",
    "q": 720,
-   "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+   "logo": "logo/AlSunnahAlNabawiyahTV.sa.webp",
    "src": [
     {
      "u": "https://win.holol.com/live/sunnah/playlist.m3u8"
@@ -280,7 +281,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/HPVsIa4.png",
+   "logo": "logo/IqraaArabic.sa.webp",
    "src": [
     {
      "u": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8"
@@ -296,7 +297,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg",
+   "logo": "logo/QatarTVTheHolyQuran.qa.webp",
    "src": [
     {
      "u": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8"
@@ -312,7 +313,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/MxZlOvc.png",
+   "logo": "logo/SharjahRadioQuran.ae.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8"
@@ -328,7 +329,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/HPVsIa4.png",
+   "logo": "logo/IqraaQuran.sa.webp",
    "src": [
     {
      "u": "https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8"
@@ -344,7 +345,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://dtil.tmsimg.com/assets/s159135_ld_h15_aa.png?lock=720x540",
+   "logo": "logo/AlJazeera.qa.webp",
    "src": [
     {
      "u": "https://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8"
@@ -373,7 +374,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/NXFkYFj.png",
+   "logo": "logo/Alarabiya.ae.webp",
    "src": [
     {
      "u": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
@@ -382,7 +383,8 @@
      "u": "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/alarabiapublish/alarabiya_1080p/chunks.m3u8"
     }
    ],
-   "a": "al arabiya"
+   "a": "al arabiya",
+   "dark": 1
   },
   {
    "no": 16,
@@ -393,7 +395,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/De4SEWE.png",
+   "logo": "logo/AlHadath.sa.webp",
    "src": [
     {
      "u": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
@@ -401,7 +403,8 @@
     {
      "u": "https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 17,
@@ -412,7 +415,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/DfJI4t5.png",
+   "logo": "logo/AlJazeeraMubasher.qa.webp",
    "src": [
     {
      "u": "https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8"
@@ -437,7 +440,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/SvjU4h6.png",
+   "logo": "logo/SkyNewsArabia.ae.webp",
    "src": [
     {
      "u": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8"
@@ -459,7 +462,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/bqRC3sl.png",
+   "logo": "logo/AsharqNews.sa.webp",
    "src": [
     {
      "u": "https://live-news.asharq.com/asharq.m3u8"
@@ -478,7 +481,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/YMqWEe4.png",
+   "logo": "logo/AlArabyTV.qa.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8"
@@ -487,7 +490,8 @@
      "u": "https://stream.ads.ottera.tv/playlist.m3u8?network_id=5616"
     }
    ],
-   "a": "العربي الجديد"
+   "a": "العربي الجديد",
+   "dark": 1
   },
   {
    "no": 21,
@@ -498,7 +502,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Gp5mNea.png",
+   "logo": "logo/AlArabyTV2.qa.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8"
@@ -520,7 +524,7 @@
    "c": "fr",
    "l": "ar",
    "q": 1080,
-   "logo": "https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540",
+   "logo": "logo/France24.fr.webp",
    "src": [
     {
      "u": "https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8"
@@ -539,7 +543,7 @@
    "c": "de",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/MNKkgfa.png",
+   "logo": "logo/DW.de.webp",
    "src": [
     {
      "u": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8"
@@ -555,7 +559,7 @@
    "c": "ru",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/G8vGrn1.png",
+   "logo": "logo/RTArabic.ru.webp",
    "src": [
     {
      "u": "https://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8"
@@ -574,7 +578,7 @@
    "c": "tr",
    "l": "ar",
    "q": 1440,
-   "logo": "https://i.imgur.com/dEfI2M9.png",
+   "logo": "logo/TRTArabi.tr.webp",
    "src": [
     {
      "u": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8"
@@ -590,7 +594,7 @@
    "c": "cn",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/AkFFrS7.png",
+   "logo": "logo/CGTNArabic.cn.webp",
    "src": [
     {
      "u": "https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8"
@@ -606,7 +610,7 @@
    "c": "eg",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/ga6NXb9.png",
+   "logo": "logo/AlGhadTV.eg.webp",
    "src": [
     {
      "u": "https://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8"
@@ -622,7 +626,7 @@
    "c": "sy",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/FjuVuXF.jpeg",
+   "logo": "logo/SyriaTV.sy.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/syriatvlive/syriatv.smil/playlist_dvr.m3u8"
@@ -644,7 +648,7 @@
    "c": "iq",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/PeAcXB9.png",
+   "logo": "logo/AlSharqiyaNews.iq.webp",
    "src": [
     {
      "u": "https://indexforce.com/newshighres/mystream/playlist.m3u8"
@@ -660,12 +664,13 @@
    "c": "om",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/UkQTR5b.png",
+   "logo": "logo/OmanTVMubashir.om.webp",
    "src": [
     {
      "u": "https://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 31,
@@ -676,7 +681,7 @@
    "c": "ma",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/3YsZPY6.jpeg",
+   "logo": "logo/Medi1TVArabic.ma.webp",
    "src": [
     {
      "u": "https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8"
@@ -695,12 +700,13 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/eEV4r6J.jpg",
+   "logo": "logo/AlArabiyaBusiness.ae.webp",
    "src": [
     {
      "u": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 33,
@@ -743,7 +749,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.ibb.co/HT49GPmB/XTRA-2.png",
+   "logo": "logo/beINSPORTSXTRA.us.webp",
    "src": [
     {
      "u": "https://d9ssxzmclhfo4.cloudfront.net/bein_sports.m3u8"
@@ -763,7 +769,7 @@
    "c": "om",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/1omi7p8.png",
+   "logo": "logo/OmanSportsTV.om.webp",
    "src": [
     {
      "u": "https://partneta.cdn.mgmlcdn.com/omsport/smil:omsport.stream.smil/chunklist.m3u8"
@@ -779,7 +785,7 @@
    "c": "tr",
    "l": "tr",
    "q": 1080,
-   "logo": "https://i.imgur.com/ZhkZzLf.png",
+   "logo": "logo/ASpor.tr.webp",
    "src": [
     {
      "u": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/aspor/aspor.m3u8"
@@ -795,7 +801,7 @@
    "c": "ru",
    "l": "ru",
    "q": 1080,
-   "logo": "https://i.imgur.com/4PAcpfM.png",
+   "logo": "logo/Zvezda.ru.webp",
    "src": [
     {
      "u": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8"
@@ -811,7 +817,7 @@
    "c": "ua",
    "l": "uk",
    "q": 1080,
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/24_Group_Ukraine_04.png/960px-24_Group_Ukraine_04.png",
+   "logo": "logo/Channel24.ua.webp",
    "src": [
     {
      "u": "https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8"
@@ -827,7 +833,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/nrVLyE6.png",
+   "logo": "logo/ThisOldHouse.us.webp",
    "src": [
     {
      "u": "https://thisoldhouse-2-us.roku.wurl.tv/playlist.m3u8"
@@ -860,7 +866,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/J5YJ3r3.png",
+   "logo": "logo/TheDesignNetwork.us.webp",
    "src": [
     {
      "u": "https://amg00441-amg00441c1-rakuten-us-6050.playouts.now.amagi.tv/playlist.m3u8"
@@ -879,12 +885,13 @@
    "c": "ca",
    "l": "en",
    "q": 1080,
-   "logo": "https://www.homefultv.com/wp-content/uploads/2023/03/Homeful_Logo_MintWhite.png",
+   "logo": "logo/Homeful.ca.webp",
    "src": [
     {
      "u": "https://amg00090-blueantllc-homefull-xumo-rn9cd.amagi.tv/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 44,
@@ -895,12 +902,13 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/IdGNIoB.png",
+   "logo": "logo/HomeMadeNation.us.webp",
    "src": [
     {
      "u": "https://3cfa9d89.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fTGl2ZWx5UGxhY2VfSExT/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 45,
@@ -911,7 +919,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/ai1P06C.png",
+   "logo": "logo/TinyHouseNation.us.webp",
    "src": [
     {
      "u": "https://42bea5f2.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fVGlueUhvdXNlTmF0aW9uX0hMUw/playlist.m3u8"
@@ -927,7 +935,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://shahid.mbc.net/mediaObject/55f69983-5b4b-47c7-9c25-06ed5ad860a4?height=auto&width=512&croppingPoint=&version=1&type=jpeg",
+   "logo": "logo/SaudiThaqafiyaTV.sa.webp",
    "src": [
     {
      "u": "https://live-thaqafeyah.asharq.com/asharq.m3u8"
@@ -943,7 +951,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/N5RB4sp.png",
+   "logo": "logo/QatarTelevision.qa.webp",
    "src": [
     {
      "u": "https://qatartv.akamaized.net/hls/live/20000609/qtv1/master.m3u8"
@@ -959,7 +967,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/iWJxDUm.png",
+   "logo": "logo/QatarTelevision2.qa.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8"
@@ -978,7 +986,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Ts3RjTV.png",
+   "logo": "logo/AlRayyanTV.qa.webp",
    "src": [
     {
      "u": "https://alrayyancdn.vidgyor.com/pub-noalrayy3pwz0l/liveabr/playlist_dvr.m3u8"
@@ -994,7 +1002,7 @@
    "c": "om",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/rBftT9x.png",
+   "logo": "logo/OmanTV.om.webp",
    "src": [
     {
      "u": "https://partneta.cdn.mgmlcdn.com/omantv/smil:omantv.stream.smil/chunklist.m3u8"
@@ -1010,7 +1018,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Oz2bPOt.png",
+   "logo": "logo/SharjahTV.ae.webp",
    "src": [
     {
      "u": "https://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8"
@@ -1026,7 +1034,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/zgMqQPQ.png",
+   "logo": "logo/AlWoustaTV.ae.webp",
    "src": [
     {
      "u": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8"
@@ -1042,7 +1050,7 @@
    "c": "qa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/5dNJlLo.png",
+   "logo": "logo/AlJazeeraDocumentary.qa.webp",
    "src": [
     {
      "u": "https://live-hls-apps-ajd-fa.getaj.net/AJD/index.m3u8"
@@ -1067,12 +1075,13 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/v6VsFEt.png",
+   "logo": "logo/AsharqDocumentary.sa.webp",
    "src": [
     {
      "u": "https://live-documentary.asharq.com/asharq.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 55,
@@ -1083,12 +1092,13 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Czxi7yk.png",
+   "logo": "logo/AsharqDiscovery.sa.webp",
    "src": [
     {
      "u": "https://live-discovery.asharq.com/asharq.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 56,
@@ -1099,7 +1109,7 @@
    "c": "ae",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Hoc3cfO.png",
+   "logo": "logo/AlArabiyaPrograms.ae.webp",
    "src": [
     {
      "u": "https://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8"
@@ -1115,7 +1125,7 @@
    "c": "om",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/b38wNPK.png",
+   "logo": "logo/OmanTVCultural.om.webp",
    "src": [
     {
      "u": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8"
@@ -1131,7 +1141,7 @@
    "c": "cn",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Erol9gj.png",
+   "logo": "logo/CloseUpChina.cn.webp",
    "src": [
     {
      "u": "https://fastlive.cctvplus.com/out/v1/8b4721e0e55f41c0b6dc1f62a79f4a2d/index.m3u8"
@@ -1147,7 +1157,7 @@
    "c": "sa",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/Y2BqP9m.png",
+   "logo": "logo/AtfalMawahebTV.sa.webp",
    "src": [
     {
      "u": "https://5aafcc5de91f1.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
@@ -1155,7 +1165,8 @@
     {
      "u": "https://5d658d7e9f562.streamlock.net/atfal1.com/atfal2/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 60,
@@ -1181,7 +1192,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png",
+   "logo": "logo/yt.AlQuranAlKareemTV.webp",
    "src": [
     {
      "u": "v=IsJTAdC3-Jw"
@@ -1201,7 +1212,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png",
+   "logo": "logo/yt.AlSunnahAlNabawiyahTV.webp",
    "src": [
     {
      "u": "v=lsOqkXH9reI"
@@ -1221,7 +1232,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.ytimg.com/vi/Z3psuhe5gsU/hqdefault_live.jpg",
+   "logo": "logo/yt.zad.webp",
    "src": [
     {
      "u": "v=Z3psuhe5gsU"
@@ -1241,7 +1252,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/WcRlHQm.png",
+   "logo": "logo/yt.AlEkhbariya.webp",
    "src": [
     {
      "u": "UCV01ajGl6nt09h40iDoHDNg"
@@ -1258,7 +1269,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/RLrMBlm.png",
+   "logo": "logo/yt.bein.webp",
    "src": [
     {
      "u": "UCJUCcJUeh0Cz2xyKwkw5Q1w"
@@ -1276,7 +1287,7 @@
    "c": "",
    "l": "ar",
    "q": 1080,
-   "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/FreeDOMUAlogo.svg/960px-FreeDOMUAlogo.svg.png",
+   "logo": "logo/yt.uatvar.webp",
    "src": [
     {
      "u": "v=lwLzHadvBgA"
@@ -1332,7 +1343,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/tsljAnY.png",
+   "logo": "logo/TennisChannel.us.webp",
    "src": [
     {
      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8"
@@ -1348,12 +1359,13 @@
    "c": "it",
    "l": "it",
    "q": 1080,
-   "logo": "https://i.imgur.com/hu56Ya5.png",
+   "logo": "logo/SportitaliaSolocalcio.it.webp",
    "src": [
     {
      "u": "https://italiansport-solocalcio-samsung.amagi.tv/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 104,
@@ -1364,7 +1376,7 @@
    "c": "at",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.postimg.cc/8c78JM28/image.png",
+   "logo": "logo/RedBullTV.at.webp",
    "src": [
     {
      "u": "https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8"
@@ -1440,7 +1452,7 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://dtil.tmsimg.com/assets/s158142_ld_h15_aa.png?lock=720x540",
+   "logo": "logo/BBCNews.uk.webp",
    "src": [
     {
      "u": "https://b638a299.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/Vml6aW9fQkJDTmV3c19ITFM/playlist.m3u8"
@@ -1456,7 +1468,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/6eQ2nCJ.png",
+   "logo": "logo/ReutersTV.us.webp",
    "src": [
     {
      "u": "https://amg00453-reuters-amg00453c1-xumo-us-2073.playouts.now.amagi.tv/reuters-reuters-hls/playlist.m3u8"
@@ -1472,7 +1484,7 @@
    "c": "sg",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/awIDugE.png",
+   "logo": "logo/CNA.sg.webp",
    "src": [
     {
      "u": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8"
@@ -1529,7 +1541,7 @@
    "c": "kr",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/Asu5pE9.png",
+   "logo": "logo/ArirangTV.kr.webp",
    "src": [
     {
      "u": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8"
@@ -1548,7 +1560,7 @@
    "c": "us",
    "l": "en",
    "q": 2160,
-   "logo": "https://i.imgur.com/OuogLHx.png",
+   "logo": "logo/BloombergTV.us.webp",
    "src": [
     {
      "u": "https://d8975dc3.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9CbG9vbWJlcmdUVlBsdXNfSExT/playlist.m3u8"
@@ -1567,7 +1579,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png",
+   "logo": "logo/BloombergOriginals.us.webp",
    "src": [
     {
      "u": "https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8"
@@ -1586,7 +1598,7 @@
    "c": "ca",
    "l": "en",
    "q": 2160,
-   "logo": "https://tv.lovenature.com/wp-content/uploads/2024/10/LoveNature2024_Logo_full_colour-copy.png",
+   "logo": "logo/LoveNature.ca.webp",
    "src": [
     {
      "u": "https://pb-ehs1glsha1juy.akamaized.net/Love_Nature_4K.m3u8"
@@ -1602,7 +1614,7 @@
    "c": "za",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/Vhv5gjN.png",
+   "logo": "logo/WildEarth.za.webp",
    "src": [
     {
      "u": "https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8"
@@ -1624,12 +1636,13 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/T9HHmAO.png",
+   "logo": "logo/RealWild.uk.webp",
    "src": [
     {
      "u": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg00426-littledotstudio-realwildnz-samsungnz/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 134,
@@ -1640,7 +1653,7 @@
    "c": "ca",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/72JmyjM.png",
+   "logo": "logo/NatureTime.ca.webp",
    "src": [
     {
      "u": "https://amg00090-blueantllc-lovenature-au-samsungau-wggcn.amagi.tv/playlist/amg00090-blueantllc-lovenature-au-samsungau/playlist.m3u8"
@@ -1659,12 +1672,13 @@
    "c": "de",
    "l": "de",
    "q": 1080,
-   "logo": "https://d3b6luslimvglo.cloudfront.net/images/79/rlaxximages/channels-rescaled/icon-white/terramaterwild_white.png",
+   "logo": "logo/TerraMaterWILD.de.webp",
    "src": [
     {
      "u": "https://53ff3982.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9UZXJyYU1hdGVyV2lsZF9ITFM/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 136,
@@ -1675,7 +1689,7 @@
    "c": "nl",
    "l": "en",
    "q": 1080,
-   "logo": "https://cdn.uc.assets.prezly.com/92770c71-9d6f-400f-8311-38e9cfec52c2/InWild_landscape-green.png",
+   "logo": "logo/INWILD.nl.webp",
    "src": [
     {
      "u": "https://amg00861-terninternation-inwild-samsunguk-w5wic.amagi.tv/playlist/amg00861-terninternation-inwild-samsunguk/playlist.m3u8"
@@ -1694,7 +1708,7 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://static.frequency.com/studio/itv/channels/1224-400x200.png",
+   "logo": "logo/SpaceLivepoweredbysen.uk.webp",
    "src": [
     {
      "u": "https://linear-1224.frequency.stream/dist/lg-uk/1224/hls/master/playlist.m3u8"
@@ -1702,7 +1716,8 @@
     {
      "u": "https://d111bsx9oooqoh.cloudfront.net/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 142,
@@ -1713,12 +1728,13 @@
    "c": "de",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/gJ9eMaG.png",
+   "logo": "logo/CuriosityNOW.de.webp",
    "src": [
     {
      "u": "https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 143,
@@ -1729,7 +1745,7 @@
    "c": "nl",
    "l": "en",
    "q": 1080,
-   "logo": "https://cdn.uc.assets.prezly.com/1e0b2617-b145-4489-9d63-ba8438489f26/InWonder_portrait-black.png",
+   "logo": "logo/InWonder.nl.webp",
    "src": [
     {
      "u": "https://amg00861-terninternation-inwonder-samsungau-1k63k.amagi.tv/playlist/amg00861-terninternation-inwonder-samsungau/playlist.m3u8"
@@ -1748,12 +1764,13 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/S6Su6QH.png",
+   "logo": "logo/TopGear.uk.webp",
    "src": [
     {
      "u": "https://amg00793-amg00793c5-vizio-us-2666.playouts.now.amagi.tv/playlist/amg00793-bbcstudios-bbctopgear8minother-vizious/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 151,
@@ -1764,7 +1781,7 @@
    "c": "cn",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/JHv0WxM.png",
+   "logo": "logo/CGTNDocumentary.cn.webp",
    "src": [
     {
      "u": "https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8"
@@ -1783,12 +1800,13 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/x57klfS.png",
+   "logo": "logo/DocumentaryPlus.us.webp",
    "src": [
     {
      "u": "https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 153,
@@ -1799,7 +1817,7 @@
    "c": "in",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/OGyeLLR.png",
+   "logo": "logo/DocuBayTV.in.webp",
    "src": [
     {
      "u": "https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8"
@@ -1815,12 +1833,13 @@
    "c": "sg",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/hlFQTrB.png",
+   "logo": "logo/CNAOriginals.sg.webp",
    "src": [
     {
      "u": "https://amg01082-cna-amg01082c1-vidaa-gb-7580.playouts.now.amagi.tv/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 161,
@@ -1847,7 +1866,7 @@
    "c": "jo",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/gpeIoU9.png",
+   "logo": "logo/JordanTourism.jo.webp",
    "src": [
     {
      "u": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Tourism/playlist.m3u8"
@@ -1863,7 +1882,7 @@
    "c": "jo",
    "l": "ar",
    "q": 1080,
-   "logo": "https://i.imgur.com/B45qcQX.png",
+   "logo": "logo/JordanKitchen.jo.webp",
    "src": [
     {
      "u": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8"
@@ -1879,7 +1898,7 @@
    "c": "us",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/xP7Ehn8.png",
+   "logo": "logo/Tastemade.us.webp",
    "src": [
     {
      "u": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/tastemade-tastemadevizio/playlist.m3u8"
@@ -1887,7 +1906,8 @@
     {
      "u": "https://tastemade-tdint-rakuten.amagi.tv/playlist.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   },
   {
    "no": 174,
@@ -1898,7 +1918,7 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/1x6zYZr.png",
+   "logo": "logo/HorseCountryTV.uk.webp",
    "src": [
     {
      "u": "https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8"
@@ -1930,7 +1950,7 @@
    "c": "uk",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/auecTS3.png",
+   "logo": "logo/MoonbugKids.uk.webp",
    "src": [
     {
      "u": "https://dq2a9ghraf7sw.cloudfront.net/Moonbug.m3u8"
@@ -1946,7 +1966,7 @@
    "c": "sg",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/ciTJrnl.png",
+   "logo": "logo/ZooMoo.sg.webp",
    "src": [
     {
      "u": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8"
@@ -1965,12 +1985,13 @@
    "c": "ae",
    "l": "en",
    "q": 1080,
-   "logo": "https://i.imgur.com/rjgCM2B.png",
+   "logo": "logo/PeaceTVEnglish.ae.webp",
    "src": [
     {
      "u": "https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8"
     }
-   ]
+   ],
+   "dark": 1
   }
  ]
 }
