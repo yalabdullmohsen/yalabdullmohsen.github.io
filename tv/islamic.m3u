@@ -1,0 +1,15 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="AlQuranAlKareemTV.sa" tvg-chno="8" tvg-logo="https://aloula.faulio.com/storage/mediagallery/da/6c/fullhd_7eaf7e165c4cad5b3a45eff65d2011e18be5d670.png" group-title="القرآن والسنة",القرآن الكريم، مكة
+https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8
+#EXTINF:-1 tvg-id="AlSunnahAlNabawiyahTV.sa" tvg-chno="9" tvg-logo="https://aloula.faulio.com/storage/mediagallery/33/92/fullhd_879e557011826f507a045b4e0b4c3b57ba93edae.png" group-title="القرآن والسنة",السنة النبوية، المدينة
+https://win.holol.com/live/sunnah/playlist.m3u8
+#EXTINF:-1 tvg-id="IqraaArabic.sa" tvg-chno="10" tvg-logo="https://i.imgur.com/HPVsIa4.png" group-title="علم وفتاوى",اقرأ
+https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8
+#EXTINF:-1 tvg-id="QatarTVTheHolyQuran.qa" tvg-chno="11" tvg-logo="https://www.qmc.qa/img/LiveChannels/1ca67a44-9290-4b2a-8a16-d8c6e2260816.jpg" group-title="القرآن والسنة",قطر للقرآن
+https://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8
+#EXTINF:-1 tvg-id="SharjahRadioQuran.ae" tvg-chno="12" tvg-logo="https://i.imgur.com/MxZlOvc.png" group-title="القرآن والسنة",الشارقة للقرآن
+https://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8
+#EXTINF:-1 tvg-id="IqraaQuran.sa" tvg-chno="13" tvg-logo="https://i.imgur.com/HPVsIa4.png" group-title="القرآن والسنة",اقرأ قرآن
+https://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8
+#EXTINF:-1 tvg-id="PeaceTVEnglish.ae" tvg-chno="191" tvg-logo="https://i.imgur.com/rjgCM2B.png" group-title="علم وفتاوى",السلام الإنجليزية
+https://dzkyvlfyge.erbvr.com/PeaceTvEnglish/index.m3u8
