@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '60a630e2' };
+var TV = w.TV = { version: '2.0', build: '2765fd96' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
