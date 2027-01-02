@@ -29,11 +29,15 @@ def m3u(L, groups):
 def main():
     j = json.loads(rd('data/channels.json')); check(j); ch = sorted(j['channels'], key=lambda c: c['no']); G = {g['id']: g['n'] for g in j['groups']}
     js = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(T + '/src/[0-9]*.js')))
-    parts = [js] + [rd('src/' + f) for f in ('app.css', 'index.html', 'remote.html', 'remote.css', 'remote.js', 'sw.js')] + [json.dumps(j, ensure_ascii=False)]
+    parts = [js] + [rd('src/' + f) for f in ('app.css', 'index.html', 'remote.html', 'remote.css', 'remote.js', 'sw.js', 'diagnostics.js', 'diagnostics.html', 'diagnostics.css', 'report.html')] + [json.dumps(j, ensure_ascii=False)]
     build = hashlib.sha1(''.join(parts).encode()).hexdigest()[:8]
     f = lambda s: s.replace('@BUILD@', build).replace('@VERSION@', VERSION)
     wr('app.js', f(js))
     for p in ('app.css', 'index.html', 'remote.html', 'remote.css', 'remote.js', 'sw.js'): wr(p, f(rd('src/' + p)))
+    core = ''.join(rd('src/' + p) for p in ('00-core.js', '05-device.js', '10-channels.js', '20-engine.js')).replace("'data/channels.json", "'../data/channels.json")
+    wr('diagnostics/diagnostics.js', f(core + rd('src/diagnostics.js'))); wr('diagnostics/index.html', f(rd('src/diagnostics.html')))
+    for p in ('report.html', 'report.js', 'diagnostics.css'): wr('diagnostics/' + p, f(rd('src/' + p)))
+    shutil.copy(T + '/src/tone.m4a', OUT + '/diagnostics/tone.m4a')
     wr('version.json', json.dumps({'version': VERSION, 'build': build, 'channels': len(ch), 'log': json.loads(rd('data/changelog.json'))}, ensure_ascii=False))
     # الصيغة القديمة لمن يستعملها
     old = []
