@@ -115,7 +115,8 @@
     },
     {
      "u": "https://cdn-globecast.akamaized.net/live/eds/kuwait_tv1/hls_roku/index.m3u8",
-     "low": 480
+     "low": 480,
+     "pic": 0.562
     }
    ],
    "a": "تلفزيون الكويت ktv1 الاولى"
@@ -161,7 +162,8 @@
     },
     {
      "u": "https://cdn-globecast.akamaized.net/live/eds/ktv_al_akhbar/hls_roku/ktv_al_akhbar.m3u8",
-     "low": 360
+     "low": 360,
+     "pic": 0.75
     }
    ],
    "a": "الاخبار",
@@ -247,7 +249,8 @@
    "logo": "logo/AlQuranAlKareemTV.sa.webp",
    "src": [
     {
-     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8"
+     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8",
+     "pic": 0.927
     }
    ],
    "a": "الحرم المكي مكه بث مكة"
@@ -267,7 +270,9 @@
      "u": "https://win.holol.com/live/sunnah/playlist.m3u8"
     },
     {
-     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8"
+     "u": "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8",
+     "pic": 0.927,
+     "low": 384
     }
    ],
    "a": "الحرم النبوي المدينه"

@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '13f880e7' };
+var TV = w.TV = { version: '2.0', build: '69807c6e' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -229,7 +229,7 @@ Engine.prototype = {
     this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (!me.ok && more && me.crawl()) return me.fail('slow'); if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
     var first = mine(function () {
       if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); clearTimeout(me.slow); if (me.h && me.h.__eased) me.h.nextLevel = -1; var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
-      me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
+      me.fit(); me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
     });
     v.onplaying = first; v.ontimeupdate = first; v.onwaiting = mine(function () { if (me.ok) me.on('wait'); }); v.onended = mine(function () { me.fail('ended'); });
     if (this.kind === 'hls') {
@@ -262,6 +262,8 @@ Engine.prototype = {
     for (j = i + 1; j < q.length; j++) if (host(q[j].u) !== cur) { this.queue = q.slice(0, i + 1).concat(q.slice(j, j + 1), q.slice(i + 1, j), q.slice(j + 1)); return true; }
     return false;
   },
+  /* صورة 16:9 محفوظة بأبعاد أضيق أو بحواف سوداء داخلها (pic = الجزء المرئي من الارتفاع): تُمد لتملأ الشاشة */
+  fit: function () { var v = this.v, p = this.src.pic || 1, r = v.videoWidth / (v.videoHeight || 1); v.style.objectFit = this.src.pic || r < 1.7 ? 'fill' : ''; v.style.transform = p < 1 ? 'scaleY(' + (1 / p).toFixed(3) + ')' : ''; },
   bytes: function () { var h = this.h, f = h && h.streamController && h.streamController.fragCurrent; return f && f.stats ? f.stats.loaded : 0; },
   /* يعمل على مصدر احتياطي أقل جودة: يقيس سرعة الأصلي كل دقيقتين ويعود إليه عندما تكفي */
   upgrade: function () {

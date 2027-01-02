@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: '13f880e7' };
+var TV = w.TV = { version: '2.0', build: '69807c6e' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -229,7 +229,7 @@ Engine.prototype = {
     this.slow = setTimeout(mine(function () { var h = me.h, i, k = -1; if (!me.ok && more && me.crawl()) return me.fail('slow'); if (me.ok || !h || !h.levels || h.levels.length < 2 || me.quality() !== 'stable') return; for (i = 0; i < h.levels.length; i++) if ((h.levels[i].height || 0) < (h.levels[h.__top].height || 1e4) && (k < 0 || h.levels[i].height > h.levels[k].height)) k = i; if (k < 0) return; h.config.minAutoBitrate = 0; h.__eased = true; h.nextLevel = k; me.ease(h); }), TV.set.mode === 'weak' ? 9000 : 3500);
     var first = mine(function () {
       if (me.ok || v.readyState < 2) return; me.ok = true; clearTimeout(me.to); clearTimeout(me.slow); if (me.h && me.h.__eased) me.h.nextLevel = -1; var ms = TV.now() - me.at; if (!me.st.start) me.st.start = Math.round(TV.now() - me.st.t0);
-      me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
+      me.fit(); me.state = 'play'; me.last = v.currentTime; me.still = 0; me.frames = me.nframes(); me.okAt = TV.now(); D.ok(s.u, ms, v.videoHeight); me.upgrade(); me.on('play');
     });
     v.onplaying = first; v.ontimeupdate = first; v.onwaiting = mine(function () { if (me.ok) me.on('wait'); }); v.onended = mine(function () { me.fail('ended'); });
     if (this.kind === 'hls') {
@@ -262,6 +262,8 @@ Engine.prototype = {
     for (j = i + 1; j < q.length; j++) if (host(q[j].u) !== cur) { this.queue = q.slice(0, i + 1).concat(q.slice(j, j + 1), q.slice(i + 1, j), q.slice(j + 1)); return true; }
     return false;
   },
+  /* صورة 16:9 محفوظة بأبعاد أضيق أو بحواف سوداء داخلها (pic = الجزء المرئي من الارتفاع): تُمد لتملأ الشاشة */
+  fit: function () { var v = this.v, p = this.src.pic || 1, r = v.videoWidth / (v.videoHeight || 1); v.style.objectFit = this.src.pic || r < 1.7 ? 'fill' : ''; v.style.transform = p < 1 ? 'scaleY(' + (1 / p).toFixed(3) + ')' : ''; },
   bytes: function () { var h = this.h, f = h && h.streamController && h.streamController.fragCurrent; return f && f.stats ? f.stats.loaded : 0; },
   /* يعمل على مصدر احتياطي أقل جودة: يقيس سرعة الأصلي كل دقيقتين ويعود إليه عندما تكفي */
   upgrade: function () {
@@ -1024,9 +1026,15 @@ function leave() { TV.leaving = true; if (TV.dev.app) { try { window.tizen.appli
 /* بعض المتصفحات ترسل الرجوع كتنقل لا كزر */
 try { history.replaceState({ rx: 0 }, ''); history.pushState({ rx: 1 }, ''); } catch (e) { /* لا يدعم */ }
 window.addEventListener('popstate', function () { if (TV.leaving) return; if (Date.now() - lastAt < 300 && down === 'back') { history.pushState({ rx: 1 }, ''); return; } if (K.press('back', {})) history.pushState({ rx: 1 }, ''); else leave(); });
-/* سامسونج: أول ضغطة تفتح ملء الشاشة مع الصوت، وأول تشغيل يعرض رمز الجوال مباشرة */
-var full1 = TV.dev.auto === 'tizen' && !TV.dev.app;
-document.addEventListener('click', function () { P.tap(); if (!full1) return; full1 = false; var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen, p; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return; try { p = f.call(e); if (p && p.catch) p.catch(function () { /* يبقى الزر ظاهرًا في الشريط */ }); } catch (x) { /* غير مدعوم */ } }, true);
+/* متصفح سامسونج يبقي شريط العنوان: أي ضغطة خارج ملء الشاشة تفتحه، وحتى ذلك الحين تُمد الصورة فلا يبقى سواد على الجانبين */
+var doc = document.documentElement, auto = TV.dev.auto === 'tizen' && !TV.dev.app, isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+function wide() { var r = innerWidth / innerHeight; doc.classList[auto && !isFull() && r > 1.8 && r < 2.3 ? 'add' : 'remove']('wide'); }
+document.addEventListener('click', function () {
+  P.tap(); if (!auto || isFull()) return; var f = doc.requestFullscreen || doc.webkitRequestFullscreen, no = function (e) { TV.note('ملء الشاشة', e && (e.name || e)); };
+  if (!f) return no('غير مدعوم'); try { var p = f.call(doc); if (p && p.catch) p.catch(no); } catch (e) { no(e); }
+}, true);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, wide); }); window.addEventListener('resize', wide); wide();
+if (auto) setTimeout(function () { if (!isFull()) ui.toast('اضغط OK لملء الشاشة والصوت', 12000); }, 6000);
 $('hit').addEventListener('click', function () { P.tap(); if (TV.wake()) return; if (ui.open()) ui.clear(); else if ($('osd').className) ui.menu(); else TV.osd.show(); });
 document.addEventListener('wheel', function (e) { if (!ui.open() && TV.isTV) e.preventDefault(); }, { passive: false });
 var tx; document.addEventListener('touchstart', function (e) { tx = ui.open() ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true }); document.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], x = t.clientX - tx[0], y = t.clientY - tx[1]; if (Math.abs(y) > 90 && Math.abs(y) > Math.abs(x)) P.step(y < 0 ? 1 : -1); else if (x > 90) ui.quick(); });

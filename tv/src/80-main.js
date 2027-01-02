@@ -45,9 +45,15 @@ function leave() { TV.leaving = true; if (TV.dev.app) { try { window.tizen.appli
 /* بعض المتصفحات ترسل الرجوع كتنقل لا كزر */
 try { history.replaceState({ rx: 0 }, ''); history.pushState({ rx: 1 }, ''); } catch (e) { /* لا يدعم */ }
 window.addEventListener('popstate', function () { if (TV.leaving) return; if (Date.now() - lastAt < 300 && down === 'back') { history.pushState({ rx: 1 }, ''); return; } if (K.press('back', {})) history.pushState({ rx: 1 }, ''); else leave(); });
-/* سامسونج: أول ضغطة تفتح ملء الشاشة مع الصوت، وأول تشغيل يعرض رمز الجوال مباشرة */
-var full1 = TV.dev.auto === 'tizen' && !TV.dev.app;
-document.addEventListener('click', function () { P.tap(); if (!full1) return; full1 = false; var e = document.documentElement, f = e.requestFullscreen || e.webkitRequestFullscreen, p; if (!f || document.fullscreenElement || document.webkitFullscreenElement) return; try { p = f.call(e); if (p && p.catch) p.catch(function () { /* يبقى الزر ظاهرًا في الشريط */ }); } catch (x) { /* غير مدعوم */ } }, true);
+/* متصفح سامسونج يبقي شريط العنوان: أي ضغطة خارج ملء الشاشة تفتحه، وحتى ذلك الحين تُمد الصورة فلا يبقى سواد على الجانبين */
+var doc = document.documentElement, auto = TV.dev.auto === 'tizen' && !TV.dev.app, isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+function wide() { var r = innerWidth / innerHeight; doc.classList[auto && !isFull() && r > 1.8 && r < 2.3 ? 'add' : 'remove']('wide'); }
+document.addEventListener('click', function () {
+  P.tap(); if (!auto || isFull()) return; var f = doc.requestFullscreen || doc.webkitRequestFullscreen, no = function (e) { TV.note('ملء الشاشة', e && (e.name || e)); };
+  if (!f) return no('غير مدعوم'); try { var p = f.call(doc); if (p && p.catch) p.catch(no); } catch (e) { no(e); }
+}, true);
+['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { document.addEventListener(n, wide); }); window.addEventListener('resize', wide); wide();
+if (auto) setTimeout(function () { if (!isFull()) ui.toast('اضغط OK لملء الشاشة والصوت', 12000); }, 6000);
 $('hit').addEventListener('click', function () { P.tap(); if (TV.wake()) return; if (ui.open()) ui.clear(); else if ($('osd').className) ui.menu(); else TV.osd.show(); });
 document.addEventListener('wheel', function (e) { if (!ui.open() && TV.isTV) e.preventDefault(); }, { passive: false });
 var tx; document.addEventListener('touchstart', function (e) { tx = ui.open() ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true }); document.addEventListener('touchend', function (e) { if (!tx) return; var t = e.changedTouches[0], x = t.clientX - tx[0], y = t.clientY - tx[1]; if (Math.abs(y) > 90 && Math.abs(y) > Math.abs(x)) P.step(y < 0 ? 1 : -1); else if (x > 90) ui.quick(); });
