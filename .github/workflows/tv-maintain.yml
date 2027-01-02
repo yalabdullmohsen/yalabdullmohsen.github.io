@@ -34,7 +34,7 @@ jobs:
     needs: probe
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions: {contents: write, actions: write}
+    permissions: {contents: write, actions: write, issues: write}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -58,6 +58,9 @@ jobs:
           python3 tv/tools/build.py
           git config user.name "tv-maintain" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tv && (git diff --cached --quiet || (git commit -qm "Receiver: update sources" && git pull -q --rebase && git push -q))
+      - name: رزنامة الصلاة للسنة القادمة
+        run: python3 tv/tools/calendar_check.py
+        env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
       - name: إبقاء الجدولة فعالة
         run: gh workflow enable tv-maintain.yml || true
         env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}

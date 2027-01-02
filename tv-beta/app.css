@@ -145,3 +145,50 @@ bdi{unicode-bidi:isolate}
 .test li{display:flex;justify-content:space-between;padding:.45rem 0;font-size:1.6rem}
 .test b{font-weight:700}.test .y{color:var(--hi)}.test .x{color:var(--bad)}.test .w{color:#e9bd5b}
 .logo.dk,.logo.dk img{background:#22303d;color:#f4f1ea}
+/* بطاقة الصلاة والقائمة */
+.side{flex:none;width:27rem;margin-left:1.6rem;display:flex;flex-direction:column}.side .rail{width:100%;margin:0;flex:1;height:auto}
+.pc{display:flex;align-items:center;padding:0 1.1rem 1.4rem;cursor:pointer}.pc:empty{display:none}.pc span{flex:none;width:3.4rem;color:#c9a866;margin-left:1rem}.pc svg{display:block;width:100%}.pc b{display:block;font-size:1.9rem;line-height:1.3}.pc small{display:block;color:var(--dim);font-size:1.35rem;line-height:1.45}
+#osd .pr{color:#d9c089;font-size:1.5rem}
+#pre{position:fixed;left:50%;bottom:4rem;transform:translate(-50%,2rem);display:flex;align-items:center;padding:1.2rem 2.4rem;border-radius:5rem;background:rgba(12,44,33,.95);color:#f6f0e2;font-size:2rem;opacity:0;transition:opacity .4s,transform .4s;z-index:20;pointer-events:none;white-space:nowrap}
+#pre.on{opacity:1;transform:translate(-50%,0)}#pre svg{width:2.4rem;color:#d9c089;margin-left:1.2rem}
+#cd{position:fixed;top:3rem;left:4rem;padding:.6rem 1.6rem;border-radius:3rem;background:rgba(12,44,33,.9);color:#f6f0e2;font-size:1.8rem;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}#cd.on{opacity:1}
+@font-face{font-family:Amiri;font-weight:400;font-display:swap;src:url(amiri.woff2)}
+@font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(amirib.woff2)}
+/* شاشة الأذان */
+#adhan{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;background:#0b241b;color:#fbf6ea;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;overflow:hidden;cursor:pointer}
+#adhan.on{opacity:1;visibility:visible}
+#adhan .bg,.face .bg{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:50% 50%}
+#adhan.on .bg{animation:kb 40s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+#adhan .sh{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(8,32,24,.72),rgba(8,32,24,.12) 24%,rgba(8,32,24,.3) 46%,rgba(7,30,22,.9) 78%,rgba(6,26,19,.97))}
+#adhan.call .sh:before{content:"";position:absolute;left:14%;right:14%;top:26%;bottom:16%;background:radial-gradient(closest-side,rgba(6,28,20,.62),rgba(6,28,20,0))}
+#adhan.p-fajr .sh{background:linear-gradient(to bottom,rgba(16,30,62,.8),rgba(30,46,84,.34) 26%,rgba(20,40,56,.45) 48%,rgba(7,28,30,.92) 78%,rgba(6,24,22,.98))}
+#adhan.p-isha .sh{background:linear-gradient(to bottom,rgba(6,18,22,.5),rgba(6,18,20,.05) 26%,rgba(6,22,18,.3) 48%,rgba(5,22,17,.92) 78%,rgba(4,18,14,.98))}
+#adhan.dua .sh,#adhan.wait .sh{background:rgba(7,32,24,.86)}
+#adhan .move{position:absolute;top:0;left:0;right:0;bottom:0;padding:4rem 5.5rem;display:flex;flex-direction:column}
+#adhan .top{display:flex;justify-content:space-between;flex-direction:row-reverse;text-shadow:0 0 1.2rem rgba(0,0,0,.55)}
+#adhan .ck b{display:block;font-size:6rem;line-height:1;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr}
+#adhan .ck span,#adhan .dt span{display:block;color:#e9dcbd;font-size:1.9rem;margin-top:.4rem}
+#adhan .ck{text-align:left}#adhan .dt b{font-size:2.2rem;font-weight:700}
+#adhan .main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:2.6rem}
+#adhan .main>p{font-size:2.9rem;color:#fbf3df;line-height:1.5;text-shadow:0 0 1.6rem rgba(5,24,18,.95),0 0 .5rem rgba(5,24,18,.8)}
+#adhan h1{font:700 11rem/1.35 Amiri,Plex,serif;color:#fff;margin:-.4rem 0 .2rem;text-shadow:0 .2rem 2.4rem rgba(5,24,18,.85)}
+#adhan .main>p.if{color:#d9c089}
+#adhan .five,.face .five{display:flex;justify-content:center;border-top:1px solid rgba(217,192,137,.45);padding-top:1.5rem}
+#adhan .five div,.face .five div{flex:1;max-width:19rem;text-align:center;color:#d8d2c0;padding:.5rem 0;border-radius:.8rem}
+.five span{display:block;font-size:1.7rem}.five b{display:block;font-size:2.3rem;font-weight:500;font-variant-numeric:tabular-nums}
+#adhan .five .on,.face .five .on{background:#d9c089;color:#12352a}.five .on b{font-weight:700}
+#adhan.dua .main,#adhan.wait .main{justify-content:center}
+#adhan .tx{max-width:92rem;animation:fd 1s}#adhan .tx svg{width:4.6rem;color:#d9c089}
+#adhan h2{font-size:2.3rem;color:#e4d2a5;font-weight:500;margin:.6rem 0 1rem}
+#adhan blockquote{font:400 4.5rem/1.9 Amiri,Plex,serif}#adhan cite{font-style:normal;font-size:1.6rem;color:#b9c6bb}
+#adhan .foot{position:absolute;left:0;right:0;bottom:1rem;text-align:center;font-size:1.5rem;color:#d8d2c0}
+#adhan.wait .five,#adhan.dua .five{margin-bottom:1.2rem}
+#adhan.ram .sh:after{content:"";position:absolute;top:0;left:0;right:0;height:.5rem;background:#d9c089}
+/* المواقيت والساعة */
+.full{left:0;right:0;background:rgba(var(--bg),.97);padding:3rem 5rem;display:flex;flex-direction:column}
+.full .th{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem}.full h2{font-size:2.6rem}.full .th p{color:var(--dim);font-size:1.5rem}
+.full .col{flex:1}.full .tb{display:grid;grid-template-columns:1.7fr 1fr repeat(6,1fr);padding:0 1.4rem;min-height:4.4rem;align-items:center;font-variant-numeric:tabular-nums}.full .tb.hd{color:var(--hi);font-size:1.5rem;min-height:3.4rem}.full .tb span{white-space:nowrap}.full .row .nm{font-size:1.75rem}.full .row.fri .nm{color:#d9c089}.full .row.cur{box-shadow:inset 0 0 0 .16rem var(--hi)}.full .row.f.fri .nm{color:#7a5c1c}
+.face{left:0;right:0;background:#071e17;color:#f6f0e2;text-align:center;animation:fd .6s}.face .sh{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(6,26,19,.82)}
+.face .mv{position:absolute;top:0;left:4rem;right:4rem;bottom:0;display:flex;flex-direction:column;justify-content:center;transition:transform 4s}.face .big{font-size:21rem;line-height:1;font-weight:500;direction:ltr;font-variant-numeric:tabular-nums}.face .big i{font-style:normal;font-size:6rem;color:#d9c089;margin-left:1.4rem}.face p{font-size:2.2rem;color:#e9dcbd}.face h2{font-size:3rem;margin:1.6rem 0 2.6rem;color:#d9c089;font-variant-numeric:tabular-nums}.face small{margin-top:1.6rem;font-size:1.5rem;color:#b9c6bb}
+.sheet .row .sub{white-space:normal}

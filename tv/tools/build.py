@@ -29,7 +29,7 @@ def m3u(L, groups):
 def main():
     j = json.loads(rd('data/channels.json')); check(j); ch = sorted(j['channels'], key=lambda c: c['no']); G = {g['id']: g['n'] for g in j['groups']}
     js = ''.join(open(f, encoding='utf-8').read() for f in sorted(glob.glob(T + '/src/[0-9]*.js')))
-    parts = [js] + [rd('src/' + f) for f in ('app.css', 'index.html', 'remote.html', 'remote.css', 'remote.js', 'sw.js', 'diagnostics.js', 'diagnostics.html', 'diagnostics.css', 'report.html')] + [json.dumps(j, ensure_ascii=False)]
+    parts = [js] + [rd('src/' + f) for f in ('app.css', 'index.html', 'remote.html', 'remote.css', 'remote.js', 'sw.js', 'diagnostics.js', 'diagnostics.html', 'diagnostics.css', 'report.html')] + [json.dumps(j, ensure_ascii=False)] + [open(f, encoding='utf-8').read() for f in sorted(glob.glob(T + '/data/prayer-times/*/*.json'))]
     build = hashlib.sha1(''.join(parts).encode()).hexdigest()[:8]
     f = lambda s: s.replace('@BUILD@', build).replace('@VERSION@', VERSION)
     wr('app.js', f(js))
@@ -53,8 +53,9 @@ def main():
     for n, L in S.items():
         t = m3u(L, G); assert t.count('https://') >= 1, n; wr(n, t)
     if OUT != T:
-        for p in ('hls.min.js', 'qr.js', 'icon.png', 'manifest.json', 'ar500.woff2', 'ar700.woff2', 'la500.woff2', 'la700.woff2'): shutil.copy(os.path.join(T, p), OUT)
+        for p in ('hls.min.js', 'qr.js', 'icon.png', 'manifest.json', 'ar500.woff2', 'ar700.woff2', 'la500.woff2', 'la700.woff2', 'amiri.woff2', 'amirib.woff2'): shutil.copy(os.path.join(T, p), OUT)
         wr('data/channels.json', rd('data/channels.json'))
+        shutil.copytree(T + '/adhan', OUT + '/adhan', dirs_exist_ok=True); shutil.copytree(T + '/data/prayer-times', OUT + '/data/prayer-times', dirs_exist_ok=True)
         if os.path.isdir(T + '/logo'): shutil.copytree(T + '/logo', OUT + '/logo', dirs_exist_ok=True)
     print(build, len(ch), 'قناة', {n: t.count('#EXTINF') if isinstance(t, str) else sum(1 for c in t if not c.get('yt') and not c.get('multi')) for n, t in S.items()})
 main()

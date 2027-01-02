@@ -19,14 +19,17 @@ TV.store = {
 
 var DEF = TV.defaults = {
   quality: 'stable', mode: 'normal', info: 5, font: 1, panel: 92, night: 0, start: 'last', wrap: true, hist: true, tz: 'auto', vol: 100,
-  prof: 'auto', eng: 'auto', name: '', bar: true, kids: false, pin: '', locked: [], hideG: [], hideC: [], qCh: {}, srcCh: {}, tech: false,
+  prof: 'auto', eng: 'auto', name: '', bar: true, ad: { on: true, each: [true, true, true, true, true], city: '', region: 'capital', method: '', adj: [0, 0, 0, 0, 0], mu: { all: 'makkah', fajr: 'fajr' }, vol: 85, sound: true, preMin: 5, count: true, osd: true, dua: true, duaSec: 25, mode: 2, iq: [25, 20, 20, 10, 20], pause: [15, 15, 15, 15, 15], bg: 'auto', fri: 'on', ram: false, ramCd: true, ramStart: '', suhoor: 0, hij: 0, mine: {} }, kids: false, pin: '', locked: [], hideG: [], hideC: [], qCh: {}, srcCh: {}, tech: false,
   keys: { red: 'multi', green: 'guide', yellow: 'fav', blue: 'search', left: 'quick' }
 };
 TV.set = (function () {
   var s = TV.store.get('set', {}), k; for (k in DEF) if (!(k in s)) s[k] = JSON.parse(JSON.stringify(DEF[k]));
   for (k in DEF.keys) if (!s.keys[k]) s.keys[k] = DEF.keys[k];
+  TV.mergeAd = null; for (k in DEF.ad) if (typeof s.ad[k] !== typeof DEF.ad[k] || Array.isArray(s.ad[k]) !== Array.isArray(DEF.ad[k])) s.ad[k] = JSON.parse(JSON.stringify(DEF.ad[k]));
   return s;
 })();
+/* دمج إعدادات الأذان في الكائن نفسه بعد فحص الأنواع */
+TV.mergeAd = function (n) { var a = TV.set.ad, k; for (k in DEF.ad) if (n && k !== 'mine' && typeof n[k] === typeof DEF.ad[k] && Array.isArray(n[k]) === Array.isArray(DEF.ad[k]) && (!Array.isArray(n[k]) || (n[k].length === 5 && n[k].every(function (x) { return typeof x === typeof DEF.ad[k][0]; })))) a[k] = JSON.parse(JSON.stringify(n[k])); a.mode = TV.clamp(Math.round(a.mode), 1, 5); a.vol = TV.clamp(a.vol, 10, 100); a.duaSec = TV.clamp(a.duaSec, 10, 60); if (!/^(auto|fajr|dhuhr|asr|maghrib|isha)$/.test(a.bg)) a.bg = 'auto'; if (!/^(on|silent|off)$/.test(a.fri)) a.fri = 'on'; if (!/^(\d{4}-\d\d-\d\d)?$/.test(a.ramStart)) a.ramStart = ''; };
 TV.save = function (k, x) { if (k) TV.set[k] = x; TV.store.set('set', TV.set); TV.applyLook(); };
 TV.applyLook = function () {
   var r = document.documentElement.style; r.setProperty('--fs', TV.set.font); r.setProperty('--pa', TV.set.panel / 100);

@@ -14,7 +14,7 @@ en.on = function (s) {
 };
 P.tap = function () { if (!P.needTap) return; P.needTap = false; V.muted = !!P.mute; };
 P.play = function (c, force) {
-  if (!c) return; if (c.multi) return TV.multi.open(c.multi, c);
+  if (!c) return; if (P.hold) { var hc = TV.adhan.cur; if (hc) hc.want = c; ui.toast('تُفتح القناة بعد الأذان'); return; } if (c.multi) return TV.multi.open(c.multi, c);
   var lock = TV.set.pin && (TV.set.locked.indexOf(c.g) >= 0 || TV.set.locked.indexOf(c.id) >= 0) && !P.unlocked[c.g] && !force;
   if (lock) { return ui.pin('هذه القناة مقفلة، اكتب الرمز', function (z) { if (z === TV.set.pin) { P.unlocked[c.g] = true; P.play(c); } else ui.toast('الرمز غير صحيح'); }); }
   clearTimeout(recall); TV.multi.shut(); TV.yt.stop(); P.remember(c); ui.msg();
@@ -26,12 +26,12 @@ P.back = function () { var c = D.by[P.prev]; if (c) P.play(c); else ui.toast('ل
 P.restart = function () { if (TV.multi.on) TV.multi.all(function (e) { e.reload(); }); else if (P.ch && P.ch.yt) TV.yt.play(P.ch); else { D.forget(); en.reload(); } TV.osd.show(); };
 P.requality = function () { if (TV.multi.on) TV.multi.all(function (e) { e.setQuality(); }); else if (en.h) en.setQuality(); };
 P.vol = function (v) { TV.set.vol = TV.clamp(Math.round(v), 0, 100); S.set('set', TV.set); P.sound(); };
-P.sound = function () { var x = TV.set.vol / 100; if (TV.multi.on) TV.multi.sound(); else { V.volume = x; V.muted = !!P.mute || !!P.needTap; } TV.yt.sound(); TV.cloud.push(); };
+P.sound = function () { var x = TV.set.vol / 100; if (TV.multi.on) TV.multi.sound(); else { V.volume = x; V.muted = !!P.mute || !!P.needTap || !!P.hushed; } TV.yt.sound(); TV.cloud.push(); };
 P.setMute = function (m) { P.mute = m; P.sound(); ui.toast(m ? 'الصوت مكتوم' : 'عاد الصوت'); };
 
 /* شريط المعلومات */
 var o = TV.osd = { until: 0 }, ot;
-o.show = function () { if (ui.open()) return; o.fill(); $('osd').className = 'on'; o.until = Date.now() + TV.set.info * 1000; o.arm(); };
+o.show = function () { if (ui.open() || P.hold) return; o.fill(); $('osd').className = 'on'; o.until = Date.now() + TV.set.info * 1000; o.arm(); };
 o.arm = function () { clearTimeout(ot); ot = setTimeout(o.hide, TV.set.info * 1000); };
 o.hide = function () { clearTimeout(ot); o.until = 0; $('osd').className = ''; };
 o.fill = function () {
@@ -40,14 +40,17 @@ o.fill = function () {
   if (c.multi) t.push('<span class="tag">' + c.multi.length + ' شاشات</span>'); else if (c.yt) t.push('<span class="tag">YouTube</span>');
   else if (en.state === 'play' && s.h) { t.push(ui.qTag(s.h)); if (s.fps) t.push('<span class="tag">' + Math.round(s.fps) + ' fps</span>'); var g = s.buf > 8 && !s.stalls ? 3 : s.buf > 3 && s.stalls < 2 ? 2 : 1; t.push('<span class="sig s' + g + '"><i></i><i></i><i></i></span>'); }
   if (P.mute || P.needTap) t.push('<span class="tag">الصوت مكتوم</span>');
-  e.innerHTML = '<span class="no">' + c.no + '</span>' + ui.logo(c) + '<div class="mid"><h1>' + esc(c.n) + '</h1>' + (p ? '<p>' + esc(p[2]) + '، حتى ' + TV.time(p[1] * 60000) + '</p><div class="bar"><i style="width:' + Math.round((m - p[0]) / (p[1] - p[0]) * 100) + '%"></i></div>' : '') + '<p>' + esc(n ? 'التالي ' + TV.time(n[0] * 60000) + '، ' + n[2] : p ? '' : [D.gname(c.g), D.countries[c.c]].filter(Boolean).join('، ')) + '</p></div><div class="end"><div class="clock">' + TV.time(Date.now()) + '</div><div class="tags">' + t.join('') + '</div></div>';
+  e.innerHTML = '<span class="no">' + c.no + '</span>' + ui.logo(c) + '<div class="mid"><h1>' + esc(c.n) + '</h1>' + (p ? '<p>' + esc(p[2]) + '، حتى ' + TV.time(p[1] * 60000) + '</p><div class="bar"><i style="width:' + Math.round((m - p[0]) / (p[1] - p[0]) * 100) + '%"></i></div>' : '') + '<p>' + esc(n ? 'التالي ' + TV.time(n[0] * 60000) + '، ' + n[2] : p ? '' : [D.gname(c.g), D.countries[c.c]].filter(Boolean).join('، ')) + '</p></div><div class="end"><div class="clock">' + TV.time(Date.now()) + '</div>' + (TV.set.ad.osd ? '<div class="pr">' + esc(TV.adhan.line()) + '</div>' : '') + '<div class="tags">' + t.join('') + '</div></div>';
 };
 setInterval(function () { if ($('osd').className) o.fill(); }, 1000);
 
 /* الشاشة المقسومة: شاشتان، أو أربع إذا احتمل الجهاز */
 var M = TV.multi = { on: false, ids: [], act: 0, lay: 'side', cells: [] }, LAY = { side: [[0, 0, 50, 100], [50, 0, 50, 100]], big: [[0, 0, 70, 100], [70, 30, 30, 40]], pip: [[0, 0, 100, 100], [68, 64, 30, 30]], top: [[0, 0, 100, 50], [0, 50, 100, 50]], four: [[0, 0, 50, 50], [50, 0, 50, 50], [0, 50, 50, 50], [50, 50, 50, 50]] };
 M.names = { side: 'جنبًا إلى جنب', big: 'كبيرة وصغيرة', pip: 'صغيرة داخل كبيرة', top: 'فوق وتحت' };
+/* إسكات المشاهدة مؤقتًا دون إيقافها */
+P.hush = function (b) { P.hushed = b; if (b) { M.all(function (e) { e.v.muted = true; }); V.muted = true; } else P.sound(); };
 M.open = function (ids, entry) {
+  if (P.hold) return;
   ids = ids.filter(function (i) { return D.by[i] && !D.by[i].multi && !D.by[i].yt; }); if (ids.length < 2) return ui.toast('اختر قناتين مختلفتين');
   if (S.get('one', 0) && !M.force) { ui.toast('تلفازك لا يشغّل قناتين معًا. التبديل السريع بينهما بزر 0'); var a = D.by[ids[0]], b = D.by[ids[1]]; P.play(a); P.prev = b.id; return; }
   M.shut(); TV.yt.stop(); en.stop(); V.classList.add('hid'); ui.msg(); $('load').className = '';
@@ -100,11 +103,11 @@ Y.play = function (c) {
 Y.stop = function () { clearTimeout(yt0); Y.on = false; if (pl) { try { pl.destroy(); } catch (e) { /* أُغلق */ } pl = null; } $('yt').innerHTML = ''; $('yt').className = 'hid'; };
 Y.sound = function () { if (!pl || !pl.setVolume) return; try { pl.setVolume(TV.set.vol); if (P.mute) pl.mute(); else pl.unMute(); } catch (e) { /* غير جاهز */ } };
 
-window.addEventListener('online', function () { if (TV.multi.on) return M.all(function (e) { if (e.state !== 'play') e.reload(); }); if (P.ch && !P.ch.yt && en.state !== 'play') en.start(P.ch); });
+window.addEventListener('online', function () { if (P.hold) return; if (TV.multi.on) return M.all(function (e) { if (e.state !== 'play') e.reload(); }); if (P.ch && !P.ch.yt && en.state !== 'play') en.start(P.ch); });
 window.addEventListener('offline', function () { ui.toast('انقطع الإنترنت'); });
 /* الرجوع من الاستعداد */
-document.addEventListener('visibilitychange', function () { if (document.hidden) { P.away = Date.now(); return; } if (P.away && Date.now() - P.away > 20000) { if (M.on) M.all(function (e) { e.reload(); }); else if (P.ch) P.play(P.ch, true); } P.away = 0; });
-var lastT = Date.now(); setInterval(function () { var n = Date.now(); if (n - lastT > 30000 && P.ch && !document.hidden) { if (M.on) M.all(function (e) { e.reload(); }); else P.play(P.ch, true); } lastT = n; }, 4000);
+document.addEventListener('visibilitychange', function () { if (document.hidden) { P.away = Date.now(); return; } if (P.away && !P.hold && Date.now() - P.away > 20000) { if (M.on) M.all(function (e) { e.reload(); }); else if (P.ch) P.play(P.ch, true); } P.away = 0; });
+var lastT = Date.now(); setInterval(function () { var n = Date.now(); if (n - lastT > 30000 && P.ch && !document.hidden && !P.hold && !TV.asleep) { if (M.on) M.all(function (e) { e.reload(); }); else P.play(P.ch, true); } lastT = n; }, 4000);
 
 /* شريط أزرار للمؤشر: متصفح سامسونج يحرّك مؤشرًا بالأسهم، فكل وظيفة لها زر ظاهر */
 var B = $('bar'), bt, ACT = { menu: function () { ui.clear(); ui.menu(); }, up: function () { P.step(1); }, down: function () { P.step(-1); }, prev: function () { P.back(); }, num: function () { ui.pad(); }, find: function () { ui.clear(); ui.find(); }, fav: function () { if (P.ch && !P.ch.tmp) { ui.star(P.ch); o.fill(); } }, multi: function () { ui.clear(); M.menu(); }, quality: function () { ui.clear(); ui.quality(); }, full: P.full, quick: function () { ui.clear(); ui.quick(); } };

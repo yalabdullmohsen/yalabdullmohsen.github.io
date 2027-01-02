@@ -21,7 +21,7 @@ function on(m) {
 function redraw() { var t = ui.top(); if (t && t.devs) t.draw(); }
 /* أوامر الجوال: قائمة محددة، وكل قيمة تُفحص */
 function cmd(d) {
-  var P = TV.player, c = TV.db.by[d.ch], a = d.a; if (TV.wake() && a !== 'play') return;
+  var P = TV.player, c = TV.db.by[d.ch], a = d.a; if (/^ad-/.test(a)) { TV.adhan.cmd(d); C.push(); return; } if (TV.adhan.cur) { if (a === 'key') TV.adhan.key(d.k); return; } if (TV.wake() && a !== 'play') return;
   if (a === 'key' && /^(up|down|left|right|ok|back|chup|chdown|info|red|green|yellow|blue|\d)$/.test(d.k)) TV.keys.send(d.k);
   else if (a === 'play' && c) { ui.clear(); P.play(c); }
   else if (a === 'find' && typeof d.q === 'string') { var t = ui.top(); if (!t || !t.text) { ui.clear(); t = ui.find(); } t.text(d.q); }
@@ -34,11 +34,11 @@ function cmd(d) {
   else if (a === 'name' && typeof d.n === 'string') TV.save('name', d.n.slice(0, 24)); else if (a === 'list') C.list();
   C.push();
 }
-C.list = function () { C.send({ favs: TV.fav.lists(), yt: S.get('yt', 0), kids: TV.set.kids }); };
+C.list = function () { C.send({ favs: TV.fav.lists(), yt: S.get('yt', 0), kids: TV.set.kids, ad: TV.adhan.state() }); };
 C.push = function (now) {
   if (!ws || ws.readyState !== 1 || (!now && !C.count())) return; clearTimeout(pt); pt = setTimeout(function () {
     var P = TV.player, c = P.ch, q = P.en.stats(), M = TV.multi, p = c && TV.epg.now(c.id); if (!c) return;
-    C.send({ now: { dev: TV.dev.title(), ch: c.id, no: c.no, n: c.n, st: M.on || TV.yt.on ? 'play' : P.en.state, h: M.on ? 0 : q.h, fps: Math.round(q.fps || 0), vol: TV.set.vol, mute: !!P.mute, fav: TV.fav.has(c.id), prog: p ? p[2] : '', multi: M.on ? { ids: M.ids, act: M.act, lay: M.lay } : null, sleep: TV.sleepAt, ui: ui.open(), q: TV.set.quality } });
+    C.send({ now: { dev: TV.dev.title(), ch: c.id, no: c.no, n: c.n, st: M.on || TV.yt.on ? 'play' : P.en.state, h: M.on ? 0 : q.h, fps: Math.round(q.fps || 0), vol: TV.set.vol, mute: !!P.mute, fav: TV.fav.has(c.id), prog: p ? p[2] : '', multi: M.on ? { ids: M.ids, act: M.act, lay: M.lay } : null, sleep: TV.sleepAt, ui: ui.open(), adhan: TV.adhan.cur ? TV.adhan.names[TV.adhan.cur.p] : '', q: TV.set.quality } });
   }, now ? 0 : 180);
 };
 setInterval(function () { C.push(); }, 15000);

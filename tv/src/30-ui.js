@@ -57,8 +57,9 @@ ui.row = function (c, k) {
   return '<div class="row' + (cur ? ' cur' : '') + (down ? ' down' : '') + '" data-i="' + k + '"><span class="no">' + c.no + '</span>' + ui.logo(c) + '<span class="tx"><span class="nm">' + esc(c.n) + '</span><span class="sub">' + esc(p ? p[2] : down ? 'متوقفة في آخر محاولة' : [c.e, D.countries[c.c]].filter(Boolean).join('، ')) + '</span></span>' + (TV.fav.has(c.id) ? '<span class="st">★</span>' : '') + (c.multi ? '<span class="tag">' + c.multi.length + ' شاشات</span>' : ui.qTag(c.q)) + '</div>';
 };
 ui.menu = function (pick, title) {
-  var v = ui.push({}, 'menu', '<div class="col rail"></div><div class="col chs"></div>'), cats = D.cats(), side = 1, chans = [], g, R, L;
-  R = new List(v.el.firstChild, { pick: function (i) { set(i); focus(1); } });
+  var v = ui.push({}, 'menu', '<div class="side"><div class="pc"></div><div class="col rail"></div></div><div class="col chs"></div>'), cats = D.cats(), side = 1, chans = [], g, R, L;
+  v.el.querySelector('.pc').innerHTML = pick ? '' : TV.adhan.card(); v.el.querySelector('.pc').onclick = function () { ui.clear(); TV.adhan.settings(); };
+  R = new List(v.el.querySelector('.rail'), { pick: function (i) { set(i); focus(1); } });
   L = new List(v.el.lastChild, { empty: 'لا قنوات هنا. أضف قناة للمفضلة بالزر الأصفر أو من القائمة السريعة', pick: function (i) { var c = chans[i]; if (!c) return; last.id = c.id; if (pick) { ui.pop(); pick(c); } else { ui.clear(); if (TV.player.ch === c && TV.player.live()) TV.osd.show(); else TV.player.play(c); } } });
   function focus(s) { side = s; R.focus(s === 0); L.focus(s === 1); }
   function set(i, keep) { g = cats[i].id; last.g = g; R.to(i); var s = v.el.querySelectorAll('.rail .sel'); if (s[0]) s[0].classList.remove('sel'); R.row().classList.add('sel'); chans = D.list(g).filter(function (c) { return !pick || (!c.multi && !c.yt); }); var at = 0, want = keep || (TV.player.ch && TV.player.ch.id); chans.forEach(function (c, k) { if (c.id === want) at = k; }); L.fill(chans.map(ui.row), at); L.focus(side === 1); }

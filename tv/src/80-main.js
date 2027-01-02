@@ -17,6 +17,7 @@ function digit(d) { num = (num + d).slice(-4); $('num').textContent = num; $('nu
 function go() { clearTimeout(nt); var n = +num, c; num = ''; $('num').className = 'hid'; if (!n) return P.back(); c = D.byNo(n); if (c && (!c.yt || S.get('yt', 0)) && (!TV.set.kids || c.g === 'kids')) P.play(c); else ui.toast('لا توجد قناة برقم ' + n); }
 /* يرجع true إذا عولج الزر */
 K.press = function (k, e) {
+  TV.adhan.unlock(); if (TV.adhan.cur) { P.tap(); return TV.adhan.key(k); }
   if (TV.sleepAt && TV.sleepAt - Date.now() < 60000) { TV.sleepAt = Date.now() + 1800000; ui.toast('تأجل الإيقاف نصف ساعة'); return true; }
   if (TV.wake()) return true; P.tap(); var t = ui.top();
   if (t) { if (t.key(k, e || {})) return true; if (k === 'back') { ui.pop(); return true; } if (/^\d$/.test(k)) { digit(k); ui.clear(); return true; } var a = K.act(k); if (a && a !== 'quick') run(a); return true; }
@@ -56,7 +57,7 @@ TV.keyTest = function () {
 
 /* بدء التشغيل: آخر قناة مباشرة، ثم التحديثات في الخلفية */
 function boot() {
-  TV.applyLook(); P.sound(); TV.bootAt = TV.now();
+  TV.applyLook(); P.sound(); if (!TV.adhan.up0) { TV.adhan.up0 = 1; TV.adhan.boot(); setTimeout(function () { if (!TV.set.ad.on) return; var d = TV.adhan.date(TV.adhan.now()), x = TV.adhan.next(); TV.adhan.fetch(TV.adhan.pick('fajr', d)).catch(function () {}); if (x) TV.adhan.fetch(TV.adhan.pick(x.p, x.d)).catch(function () {}); }, 45000); } TV.bootAt = TV.now();
   var q = /[?&]c=([\w.-]+)/.exec(location.search), two = /[?&]m=([\w.,-]+)/.exec(location.search);
   D.load().then(function () {
     var c = q && (D.byLink(q[1].replace(/\W/g, '-')) || D.by[q[1]]) || null, st = TV.set.start, first = !S.get('last', null);

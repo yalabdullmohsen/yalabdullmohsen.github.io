@@ -1,7 +1,7 @@
 /* ريسيفر الإنترنت: الأساس، التخزين، الإعدادات */
 (function (w) {
 'use strict';
-var TV = w.TV = { version: '2.0', build: 'bd0c0786' };
+var TV = w.TV = { version: '2.0', build: '404482fe' };
 TV.$ = function (i) { return document.getElementById(i); };
 TV.esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 TV.now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -19,14 +19,17 @@ TV.store = {
 
 var DEF = TV.defaults = {
   quality: 'stable', mode: 'normal', info: 5, font: 1, panel: 92, night: 0, start: 'last', wrap: true, hist: true, tz: 'auto', vol: 100,
-  prof: 'auto', eng: 'auto', name: '', bar: true, kids: false, pin: '', locked: [], hideG: [], hideC: [], qCh: {}, srcCh: {}, tech: false,
+  prof: 'auto', eng: 'auto', name: '', bar: true, ad: { on: true, each: [true, true, true, true, true], city: '', region: 'capital', method: '', adj: [0, 0, 0, 0, 0], mu: { all: 'makkah', fajr: 'fajr' }, vol: 85, sound: true, preMin: 5, count: true, osd: true, dua: true, duaSec: 25, mode: 2, iq: [25, 20, 20, 10, 20], pause: [15, 15, 15, 15, 15], bg: 'auto', fri: 'on', ram: false, ramCd: true, ramStart: '', suhoor: 0, hij: 0, mine: {} }, kids: false, pin: '', locked: [], hideG: [], hideC: [], qCh: {}, srcCh: {}, tech: false,
   keys: { red: 'multi', green: 'guide', yellow: 'fav', blue: 'search', left: 'quick' }
 };
 TV.set = (function () {
   var s = TV.store.get('set', {}), k; for (k in DEF) if (!(k in s)) s[k] = JSON.parse(JSON.stringify(DEF[k]));
   for (k in DEF.keys) if (!s.keys[k]) s.keys[k] = DEF.keys[k];
+  TV.mergeAd = null; for (k in DEF.ad) if (typeof s.ad[k] !== typeof DEF.ad[k] || Array.isArray(s.ad[k]) !== Array.isArray(DEF.ad[k])) s.ad[k] = JSON.parse(JSON.stringify(DEF.ad[k]));
   return s;
 })();
+/* دمج إعدادات الأذان في الكائن نفسه بعد فحص الأنواع */
+TV.mergeAd = function (n) { var a = TV.set.ad, k; for (k in DEF.ad) if (n && k !== 'mine' && typeof n[k] === typeof DEF.ad[k] && Array.isArray(n[k]) === Array.isArray(DEF.ad[k]) && (!Array.isArray(n[k]) || (n[k].length === 5 && n[k].every(function (x) { return typeof x === typeof DEF.ad[k][0]; })))) a[k] = JSON.parse(JSON.stringify(n[k])); a.mode = TV.clamp(Math.round(a.mode), 1, 5); a.vol = TV.clamp(a.vol, 10, 100); a.duaSec = TV.clamp(a.duaSec, 10, 60); if (!/^(auto|fajr|dhuhr|asr|maghrib|isha)$/.test(a.bg)) a.bg = 'auto'; if (!/^(on|silent|off)$/.test(a.fri)) a.fri = 'on'; if (!/^(\d{4}-\d\d-\d\d)?$/.test(a.ramStart)) a.ramStart = ''; };
 TV.save = function (k, x) { if (k) TV.set[k] = x; TV.store.set('set', TV.set); TV.applyLook(); };
 TV.applyLook = function () {
   var r = document.documentElement.style; r.setProperty('--fs', TV.set.font); r.setProperty('--pa', TV.set.panel / 100);
@@ -325,7 +328,7 @@ async function run() {
   var t = TV.now(), x = 0; for (var i = 0; i < 3e6; i++) x += Math.sqrt(i); row('cpu', 'سرعة المعالجة', 'y', Math.round(TV.now() - t) + ' مللي'); void x;
   var f = 0, a = true; (function k() { f++; if (a) requestAnimationFrame(k); })(); await wait(2000); a = false; row('raf', 'سلاسة الواجهة', f > 90 ? 'y' : 'w', Math.round(f / 2) + ' إطار/ث'); if (performance.memory) row('mem', 'الذاكرة المتاحة للصفحة', 'y', Math.round(performance.memory.jsHeapSizeLimit / 1e6) + ' MB');
   try { await D.load(); } catch (e) { row('net', 'قائمة القنوات', 'x', 'تعذر التحميل'); say('تحقق من الإنترنت ثم أعد الفحص'); busy = false; return; }
-  say('يقيس سرعة الإنترنت'); r = await new Promise(function (ok) { var z = TV.now(), q = new XMLHttpRequest(), b = 0; q.open('GET', 'https://speed.cloudflare.com/__down?bytes=12000000'); q.timeout = 10000; q.responseType = 'arraybuffer'; q.onprogress = function (e) { b = e.loaded * 8 / (TV.now() - z) / 1000; }; q.onloadend = function () { ok(b); }; q.send(); }); row('net', 'سرعة الإنترنت', r > 15 ? 'y' : 'w', Math.round(r) + ' Mbps');
+  say('يقيس سرعة الإنترنت'); r = await new Promise(function (ok) { var z = TV.now(), q = new XMLHttpRequest(), b = 0; q.open('GET', 'https://speed.cloudflare.com/__down?bytes=8000000'); q.timeout = 10000; q.responseType = 'arraybuffer'; q.onprogress = function (e) { b = e.loaded * 8 / (TV.now() - z) / 1000; }; q.onloadend = function () { ok(b); }; q.send(); }); row('net', 'سرعة الإنترنت', r > 15 ? 'y' : 'w', Math.round(r) + ' Mbps');
   if (c.mse) { say('1080p بمحرك hls.js'); hls = await first(['SkyNewsArabia.ae', 'AlArabyTV.qa'], 'hls', 20000); row('p_hls', '1080p، hls.js', hls.ok ? 'y' : 'x', fmt(hls)); }
   if (c.native) { say('1080p بمشغّل التلفاز'); nat = await first(['SkyNewsArabia.ae', 'AlArabyTV.qa'], 'native', 20000); row('p_nat', '1080p، مشغّل التلفاز', nat.ok ? 'y' : 'x', fmt(nat)); }
   say('50 إطارًا'); r = await first(['DW.de', 'QatarTelevision.qa'], hls && hls.ok ? 'hls' : 'native', 20000); row('p50', '1080p50', r.ok && r.fps > 40 ? 'y' : 'w', fmt(r));
