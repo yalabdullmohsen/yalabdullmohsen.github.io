@@ -14,7 +14,7 @@ C.start = function () {
 };
 function on(m) {
   if (m.t === 'devs') { C.devs = m.l || []; redraw(); } else if (m.t === 'hello') { C.list(); C.push(true); }
-  else if (m.t === 'paired') { if (view && ui.top() === view) ui.pop(); ui.toast('اقترن الجوال. يمكنك التحكم منه الآن'); }
+  else if (m.t === 'paired') { S.set('ask', 9); if (view && ui.top() === view) ui.pop(); ui.toast('اقترن الجوال. يمكنك التحكم منه الآن'); }
   else if (m.t === 'ask') ui.ask('جوال يطلب التحكم', 'هل تسمح له؟', [['سماح', function () { ws && ws.send(JSON.stringify({ t: 'allow', rid: m.rid })); }], ['رفض', function () { ws && ws.send(JSON.stringify({ t: 'deny', rid: m.rid })); }]]);
   else if (m.t === 'c' && m.d) cmd(m.d);
 }

@@ -66,7 +66,8 @@ function boot() {
     var c = q && (D.byLink(q[1].replace(/\W/g, '-')) || D.by[q[1]]) || null, st = TV.set.start, first = !S.get('last', null);
     if (!c && two) { var ids = two[1].split(','); if (ids.every(function (i) { return D.by[i]; })) { TV.multi.open(ids); c = 1; } }
     if (!c) { c = D.by[st] || D.by[S.get('last', '')]; if (c && !D.visible(c)) c = null; } if (!c) c = D.list(TV.set.kids ? 'kids' : 'all')[0];
-    if (c !== 1) P.play(c, !!q && !TV.set.pin); if (st === 'menu' || first) setTimeout(function () { if (ui.open()) return; if (first && TV.dev.auto === 'tizen') TV.cloud.pair(); else ui.menu(); }, first ? 2500 : 0);
+    if (c !== 1) P.play(c, !!q && !TV.set.pin); var ask = TV.dev.auto === 'tizen' ? S.get('ask', 0) : 9; /* سامسونج: رمز الجوال في أول ثلاث مرات حتى يقترن جوال */
+    if (ask < 3) { S.set('ask', ask + 1); setTimeout(function () { if (!ui.open() && !TV.adhan.cur) TV.cloud.pair(); }, 2500); } else if (st === 'menu' || first) setTimeout(function () { if (!ui.open()) ui.menu(); }, first ? 2500 : 0);
     if (first && TV.dev.auto !== 'tizen') ui.toast('OK القائمة، والأسهم للتنقل، ويسار للقائمة السريعة', 8000);
     setTimeout(function () { D.refresh(); TV.epg.load(); TV.cloud.start(); }, 2500);
   }).catch(function () { ui.msg('تعذر تحميل القنوات', 'تحقق من الإنترنت. يعيد الريسيفر المحاولة كل عشر ثوانٍ'); setTimeout(boot, 10000); });
